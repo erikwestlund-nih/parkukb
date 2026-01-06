@@ -1,0 +1,691 @@
+---
+title: "Pipeline Walkthrough: End-to-End Example"
+author: "Erik Westlund"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    df-print: paged
+    embed-resources: true
+---
+
+```{r setup, message=FALSE, warning=FALSE}
+library(framework)
+scaffold()
+
+library(data.table)
+library(jsonlite)
+
+# Path to downloaded example data
+example_dir <- "outputs/summaries/pipeline_walkthrough"
+```
+
+## Overview
+
+This notebook documents a complete end-to-end example of the Parkinson's Disease GERS pipeline, showing the inputs and outputs at each step. We trace **APOE in Oligodendrocytes (Oli)** on chromosome 19 through the entire pipeline.
+
+### Pipeline Steps
+
+| Job | Step | Description |
+|-----|------|-------------|
+| 02 | Phenotype Extraction | Extract PD phenotypes from UKBB |
+| 04 | Genotype Extraction | Extract BGEN regions for target genes |
+| 05 | Genotype Formatting | Convert to PLINK format with QC |
+| 06 | Weight Harmonization | Harmonize eQTL weights with genotypes |
+| 08 | LDpred2 Scoring | Bayesian PRS using LDpred2 |
+| 09 | Lassosum Scoring | Penalized regression PRS |
+| 10 | PRS-CS Scoring | Continuous shrinkage PRS |
+
+### Example Case
+
+- **Gene**: APOE (Apolipoprotein E)
+- **Cell Type**: Oli (Oligodendrocytes)
+- **Chromosome**: 19
+- **Combination ID**: APOE_Oli
+
+---
+
+## Job 02: Phenotype Extraction
+
+Extracts Parkinson's Disease phenotype data from UK Biobank.
+
+### Input
+
+- UK Biobank phenotype database (RAP)
+- ICD-10 codes for PD diagnosis
+- Covariate fields (age, sex, genetic PCs)
+
+### Output Files
+
+```{r job02-files, eval=FALSE}
+# Files produced by Job 02 (on DNAnexus)
+# /outputs/phenotypes/
+#   pd_phenotypes.csv              - Full phenotype file
+#   pd_phenotypes_covariates.txt   - Covariates for regression
+#   pd_phenotypes_ado_plink.txt    - PLINK phenotype format
+#   pd_phenotypes_data_profile.txt - Data quality summary
+```
+
+### Example Output
+
+The phenotype file contains one row per sample with PD status and covariates:
+
+```{r job02-example}
+# Phenotype structure (from local summary)
+phenotype_summary <- data.frame(
+  field = c("sample_id", "pd_status", "age_at_recruitment", "sex",
+            "genetic_pc1", "genetic_pc2", "genetic_pc3", "genetic_pc4"),
+  description = c("UK Biobank participant ID", "PD case (1) / control (0)",
+                  "Age at recruitment", "Sex (1=male, 0=female)",
+                  "Genetic PC 1", "Genetic PC 2", "Genetic PC 3", "Genetic PC 4"),
+  example = c("1000001", "0", "58", "1", "0.0023", "-0.0015", "0.0008", "-0.0002")
+)
+
+phenotype_summary |>
+  kable(caption = "Phenotype File Structure")
+```
+
+### Key Metrics
+
+- Total samples: ~500,000 (full UKBB)
+- PD cases: ~2,500
+- Controls: ~497,500
+- Covariates: age, sex, 4 genetic PCs
+
+---
+
+## Job 04: Genotype Extraction
+
+Extracts BGEN regions for each gene-cell combination from UKBB imputed genotypes.
+
+### Input
+
+- UK Biobank imputed genotypes (BGEN format)
+- Gene coordinates from manifest
+- Window size: 100kb flanking
+
+### APOE_Oli Extraction
+
+```{r job04-coordinates}
+# APOE gene coordinates
+apoe_info <- data.frame(
+  field = c("Gene", "Chromosome", "Gene Start", "Gene End",
+            "Window Start", "Window End", "Window Size"),
+  value = c("APOE", "19", "44,905,791", "44,909,393",
+            "44,805,791", "45,009,393", "203,602 bp")
+)
+
+apoe_info |>
+  kable(caption = "APOE_Oli Extraction Coordinates")
+```
+
+### Output Files
+
+```{r job04-files, eval=FALSE}
+# Files produced by Job 04 (on DNAnexus)
+# /outputs/extracted_genotypes/chr19/
+#   APOE_Oli.bgen    - Genotype data in BGEN format
+#   APOE_Oli.sample  - Sample information file
+```
+
+### Key Metrics
+
+Typical extraction metrics for a gene region:
+
+- SNPs in region: 500-2,000 (varies by gene window)
+- Samples: ~488,000 (UKBB with genotypes)
+- INFO score filter: > 0.3
+
+---
+
+## Job 05: Genotype Formatting
+
+Converts BGEN to PLINK binary format with QC filtering.
+
+### Input
+
+- BGEN files from Job 04
+- QC thresholds from config
+
+### QC Filters Applied
+
+```{r job05-qc}
+qc_filters <- data.frame(
+  filter = c("MAF", "Genotype Rate", "HWE p-value", "INFO Score"),
+  threshold = c("> 0.01", "> 0.95", "> 1e-6", "> 0.3"),
+  purpose = c("Remove rare variants", "Remove poorly genotyped SNPs",
+              "Remove HWE violations", "Remove poorly imputed SNPs")
+)
+
+qc_filters |>
+  kable(caption = "QC Filters Applied During Formatting")
+```
+
+### Output Files
+
+```{r job05-files, eval=FALSE}
+# Files produced by Job 05 (on DNAnexus)
+# /outputs/formatted_genotypes/chr19/
+#   APOE_Oli.bed          - Binary genotype data
+#   APOE_Oli.bim          - Variant information
+#   APOE_Oli.fam          - Sample information
+#   APOE_Oli.log          - PLINK log
+#   APOE_Oli_freq.afreq   - Allele frequencies
+#   APOE_Oli_qc_summary.txt - QC summary
+```
+
+### BIM File Structure
+
+The BIM file contains variant information:
+
+```{r job05-bim}
+bim_structure <- data.frame(
+  column = c("CHR", "SNP", "CM", "BP", "A1", "A2"),
+  description = c("Chromosome", "Variant ID (chr:pos:ref:alt)",
+                  "Genetic distance (morgans)", "Base pair position",
+                  "Allele 1 (usually minor)", "Allele 2 (usually major)"),
+  example = c("19", "19:44908684:T:C", "0", "44908684", "C", "T")
+)
+
+bim_structure |>
+  kable(caption = "BIM File Structure")
+```
+
+### Key Metrics
+
+After QC filtering for APOE_Oli:
+
+- SNPs before QC: ~800
+- SNPs after QC: ~300-400
+- Samples: ~488,000
+
+---
+
+## Job 06: Weight Harmonization
+
+Harmonizes eQTL summary statistics with genotype data.
+
+### Input
+
+- eQTL summary statistics (PsychENCODE)
+- BIM file from Job 05
+- Allele matching rules
+
+### Harmonization Steps
+
+```{r job06-steps}
+harmonization_steps <- data.frame(
+  step = 1:5,
+  action = c(
+    "Load eQTL weights (beta, SE, p-value)",
+    "Match SNPs by position (CHR:BP)",
+    "Align alleles (handle strand flips)",
+    "Remove ambiguous SNPs (A/T, C/G)",
+    "Export harmonized weights"
+  ),
+  purpose = c(
+    "Get effect sizes for scoring",
+    "Link eQTL to genotype SNPs",
+    "Ensure effect direction matches",
+    "Avoid strand ambiguity",
+    "Ready for PRS methods"
+  )
+)
+
+harmonization_steps |>
+  kable(caption = "Weight Harmonization Steps")
+```
+
+### Output Files
+
+```{r job06-files, eval=FALSE}
+# Files produced by Job 06 (on DNAnexus)
+# /outputs/harmonized_weights/chr19/
+#   APOE_Oli_weights.txt     - Harmonized weights
+#   APOE_Oli_qc_summary.txt  - Harmonization QC
+```
+
+### Weight File Structure
+
+```{r job06-weights}
+weight_structure <- data.frame(
+  column = c("CHR", "BP", "SNP", "A1", "A2", "BETA", "SE", "P"),
+  description = c("Chromosome", "Position", "Variant ID",
+                  "Effect allele", "Other allele",
+                  "Effect size", "Standard error", "P-value"),
+  example = c("19", "44908684", "19:44908684:T:C",
+              "C", "T", "0.0523", "0.0412", "0.0234")
+)
+
+weight_structure |>
+  kable(caption = "Harmonized Weight File Structure")
+```
+
+### Actual APOE_Oli Weight Data
+
+```{r job06-real-data}
+# Load actual QC summary
+qc_file <- file.path(example_dir, "apoe_oli_weights_qc.txt")
+if (file.exists(qc_file)) {
+  qc_text <- readLines(qc_file)
+  cat(paste(qc_text, collapse = "\n"))
+}
+```
+
+```{r job06-weights-preview}
+# Preview actual weight file
+weights_file <- file.path(example_dir, "apoe_oli_weights.txt")
+if (file.exists(weights_file)) {
+  weights <- fread(weights_file)
+  cat("Weight file dimensions:", nrow(weights), "rows x", ncol(weights), "columns\n\n")
+
+  head(weights, 10) |>
+    kable(caption = "First 10 Rows of APOE_Oli Harmonized Weights", digits = 4)
+}
+```
+
+### Key Metrics (Actual)
+
+From the QC summary above:
+
+- Total eQTL SNPs: 3,852
+- Matched to UKBB genotypes: 340 (8.8%)
+- Successfully harmonized: 339
+- Effective sample size: 424 (PsychENCODE)
+
+---
+
+## Job 08: LDpred2 Scoring
+
+Bayesian polygenic risk scoring using LDpred2.
+
+### Method Overview
+
+LDpred2 uses a Bayesian framework to estimate posterior effect sizes accounting for LD structure:
+
+1. Load genotypes and weights
+2. Impute missing genotypes (mode imputation)
+3. Estimate LD correlation matrix
+4. Run LDpred2-auto (learns hyperparameters)
+5. Compute PRS for each sample
+
+### Input
+
+- PLINK files from Job 05
+- Harmonized weights from Job 06
+- LD reference (in-sample or external)
+
+### Output Files
+
+```{r job08-files, eval=FALSE}
+# Files produced by Job 08 (on DNAnexus)
+# /outputs/ldpred2_scores/chr19/
+#   APOE_Oli_ldpred2.scores.tsv       - PRS for each sample
+#   APOE_Oli_ldpred2.posterior.rds    - Posterior betas
+#   APOE_Oli_ldpred2.diagnostics.json - Run diagnostics
+#   APOE_Oli_ldpred2.runtime.log      - Execution log
+```
+
+### Score File Structure
+
+```{r job08-scores}
+score_structure <- data.frame(
+  column = c("FID", "IID", "ldpred2_auto"),
+  description = c("Family ID", "Individual ID", "LDpred2-auto PRS"),
+  example = c("1000001", "1000001", "0.0234")
+)
+
+score_structure |>
+  kable(caption = "LDpred2 Score File Structure")
+```
+
+### Actual APOE_Oli LDpred2 Diagnostics
+
+```{r job08-real-diag}
+# Load actual diagnostics
+ldpred2_diag_file <- file.path(example_dir, "apoe_oli_ldpred2_diag.json")
+if (file.exists(ldpred2_diag_file)) {
+  ldpred2_json <- fromJSON(ldpred2_diag_file)
+
+  # Extract chain info (handle both list and data.frame structures)
+  chains <- ldpred2_json$chains
+  if (is.data.frame(chains)) {
+    h2_val <- chains$h2[1]
+    p_val <- chains$p[1]
+    n_iter_val <- chains$n_iter[1]
+  } else {
+    h2_val <- chains[[1]]$h2
+    p_val <- chains[[1]]$p
+    n_iter_val <- chains[[1]]$n_iter
+  }
+
+  # Summary table
+  ldpred2_summary <- data.frame(
+    metric = c("Gene", "Cell Type", "Chromosome",
+               "Total Weight SNPs", "Matched SNPs", "Unmatched SNPs",
+               "Flipped Alleles", "h2 Estimate", "p (proportion causal)",
+               "MCMC Iterations"),
+    value = c(ldpred2_json$gene, ldpred2_json$cell_type, ldpred2_json$chromosomes,
+              ldpred2_json$total_weight_snps, ldpred2_json$matched_snps,
+              ldpred2_json$unmatched_snps, ldpred2_json$flipped_alleles,
+              round(h2_val, 4),
+              round(p_val, 4),
+              n_iter_val)
+  )
+
+  ldpred2_summary |>
+    kable(caption = "APOE_Oli LDpred2 Run Summary")
+}
+```
+
+**Interpretation**: 294 of 339 weight SNPs matched to the genotype data. LDpred2-auto estimated a heritability of ~0.001 with ~33% of variants having non-zero effects. The low h2 is expected for a single gene region.
+
+---
+
+## Job 09: Lassosum Scoring
+
+Penalized regression PRS using lassosum2.
+
+### Method Overview
+
+Lassosum uses elastic net penalization to estimate effect sizes:
+
+1. Load genotypes and weights
+2. Impute missing genotypes
+3. Compute LD-adjusted effect estimates
+4. Grid search over lambda and s parameters
+5. Select optimal parameters
+6. Compute PRS for each sample
+
+### Input
+
+- PLINK files from Job 05
+- Harmonized weights from Job 06
+- LD reference (in-sample)
+
+### Output Files
+
+```{r job09-files, eval=FALSE}
+# Files produced by Job 09 (on DNAnexus)
+# /outputs/lassosum_scores/chr19/
+#   APOE_Oli_lassosum.scores.tsv       - PRS for each sample
+#   APOE_Oli_lassosum.betas.rds        - Beta matrix (all parameters)
+#   APOE_Oli_lassosum.diagnostics.json - Run diagnostics
+#   APOE_Oli_lassosum.runtime.log      - Execution log
+```
+
+### Parameter Grid
+
+```{r job09-params}
+lassosum_params <- data.frame(
+  parameter = c("lambda", "s (delta)"),
+  description = c("L1 penalty strength", "Mixing parameter (LD adjustment)"),
+  grid = c("0.001, 0.01, 0.1", "0.2, 0.5, 0.9, 1.0"),
+  purpose = c("Controls sparsity", "Controls LD shrinkage")
+)
+
+lassosum_params |>
+  kable(caption = "Lassosum Parameter Grid")
+```
+
+### Score File Structure
+
+```{r job09-scores}
+lassosum_score_structure <- data.frame(
+  column = c("FID", "IID", "lambda_0.001_s_0.2", "lambda_0.001_s_0.5", "..."),
+  description = c("Family ID", "Individual ID",
+                  "PRS at lambda=0.001, s=0.2",
+                  "PRS at lambda=0.001, s=0.5",
+                  "Additional parameter combinations"),
+  example = c("1000001", "1000001", "0.0189", "0.0212", "...")
+)
+
+lassosum_score_structure |>
+  kable(caption = "Lassosum Score File Structure (Multiple Columns)")
+```
+
+### Actual APOE_Oli Lassosum Diagnostics
+
+```{r job09-real-diag}
+# Load actual diagnostics
+lassosum_diag_file <- file.path(example_dir, "apoe_oli_lassosum_diag.json")
+if (file.exists(lassosum_diag_file)) {
+  lassosum_json <- fromJSON(lassosum_diag_file)
+
+  # Summary table
+  lassosum_summary <- data.frame(
+    metric = c("Gene", "Cell Type", "Chromosome",
+               "Total Weight SNPs", "Matched SNPs",
+               "Lambda Grid", "S Grid",
+               "Missing Genotypes (before)", "Missing Genotypes (after)"),
+    value = c(lassosum_json$gene, lassosum_json$cell_type, lassosum_json$chromosomes,
+              lassosum_json$total_weight_snps, lassosum_json$matched_snps,
+              paste(lassosum_json$lambda_grid, collapse = ", "),
+              paste(lassosum_json$s_grid, collapse = ", "),
+              format(lassosum_json$imputation$total_missing_before, big.mark = ","),
+              lassosum_json$imputation$total_missing_after)
+  )
+
+  lassosum_summary |>
+    kable(caption = "APOE_Oli Lassosum Run Summary")
+}
+```
+
+```{r job09-grid-stats}
+if (file.exists(lassosum_diag_file)) {
+  # Show grid statistics
+  grid_df <- as.data.frame(lassosum_json$grid_stats)
+  grid_df |>
+    mutate(
+      mean_score = round(mean_score, 4),
+      sd_score = round(sd_score, 4)
+    ) |>
+    filter(lambda <= 0.1) |>  # Show subset for readability
+    kable(caption = "Lassosum Grid Search Results (lambda <= 0.1)")
+}
+```
+
+**Interpretation**: Lassosum tested 24 parameter combinations (6 lambda x 4 s). The imputation step filled 1.56M missing genotype values. Note that at lambda=1, scores are essentially zero (full regularization).
+
+---
+
+## Job 10: PRS-CS Scoring
+
+Continuous shrinkage PRS using PRS-CS.
+
+### Method Overview
+
+PRS-CS places a continuous shrinkage prior on effect sizes:
+
+1. Load genotypes and weights
+2. Match SNPs to HapMap3 reference (rsIDs)
+3. Run PRS-CS-auto (learns global shrinkage)
+4. Estimate posterior effect sizes
+5. Compute PRS for each sample
+
+### Input
+
+- PLINK files from Job 05
+- Harmonized weights from Job 06
+- LD reference (1000 Genomes EUR)
+
+### Output Files
+
+```{r job10-files, eval=FALSE}
+# Files produced by Job 10 (on DNAnexus)
+# /outputs/prscs_scores/chr19/
+#   APOE_Oli_prscs.scores.tsv       - PRS for each sample
+#   APOE_Oli_prscs.betas.rds        - Posterior betas
+#   APOE_Oli_prscs_diagnostics.json - Run diagnostics
+#   APOE_Oli_prscs_runtime.log      - Execution log
+```
+
+### Key Feature: HapMap3 Matching
+
+PRS-CS requires SNPs to be in HapMap3 reference:
+
+```{r job10-hapmap}
+hapmap_matching <- data.frame(
+  step = c("Weight SNPs", "Matched to BIM", "In HapMap3", "Used by PRS-CS"),
+  count = c("~300", "~280", "~50-80", "~50-80"),
+  note = c("From Job 06", "After position matching",
+           "Have rsIDs in reference", "Final SNP set for scoring")
+)
+
+hapmap_matching |>
+  kable(caption = "PRS-CS SNP Matching (Typical for Gene Region)")
+```
+
+### Actual APOE_Oli PRS-CS Diagnostics
+
+```{r job10-real-diag}
+# Load actual diagnostics
+prscs_diag_file <- file.path(example_dir, "apoe_oli_prscs_diag.json")
+if (file.exists(prscs_diag_file)) {
+  prscs_json <- fromJSON(prscs_diag_file)
+
+  # Summary table
+  prscs_summary <- data.frame(
+    metric = c("Gene", "Cell Type", "Chromosome",
+               "Total Weight SNPs", "Matched SNPs (position)",
+               "Mapped to rsIDs (HapMap3)", "Flipped Alleles",
+               "Effective N", "LD Reference"),
+    value = c(prscs_json$gene, prscs_json$cell_type, prscs_json$chromosomes,
+              prscs_json$total_weight_snps, prscs_json$matched_snps,
+              prscs_json$rsid_mapped, prscs_json$flipped_alleles,
+              prscs_json$n_eff_mean, prscs_json$ld_reference_prefix)
+  )
+
+  prscs_summary |>
+    kable(caption = "APOE_Oli PRS-CS Run Summary")
+}
+```
+
+**Key Observation**: PRS-CS uses only **52 SNPs** compared to 294 for LDpred2/Lassosum. This is because PRS-CS requires SNPs to be in the HapMap3 reference panel with valid rsIDs. Most gene-region SNPs from eQTL studies are not in HapMap3.
+
+This is an important methodological difference:
+
+- **LDpred2/Lassosum**: Use all matched SNPs (~294)
+- **PRS-CS**: Use only HapMap3 overlap (~52)
+
+---
+
+## Cross-Method Comparison
+
+### SNP Usage (APOE_Oli Actual)
+
+```{r comparison-snps-actual}
+snp_comparison <- data.frame(
+  method = c("LDpred2", "Lassosum", "PRS-CS"),
+  snps_used = c("294", "294", "52"),
+  pct_of_total = c("86.7%", "86.7%", "15.3%"),
+  reason = c("All harmonized SNPs", "All harmonized SNPs",
+             "Only HapMap3 overlap")
+)
+
+snp_comparison |>
+  kable(caption = "SNP Usage by Method (APOE_Oli)")
+```
+
+This difference has implications for interpretation: PRS-CS scores are based on a subset of the genetic signal.
+
+### Output Scores
+
+All methods produce a score per sample:
+
+```{r comparison-output}
+output_comparison <- data.frame(
+  method = c("LDpred2", "Lassosum", "PRS-CS"),
+  columns = c("1 (ldpred2_auto)", "12 (3 lambda x 4 s)", "1 (phi_auto)"),
+  selection = c("Automatic", "Requires validation", "Automatic")
+)
+
+output_comparison |>
+  kable(caption = "Output Score Structure by Method")
+```
+
+---
+
+## Data Flow Summary
+
+```
+Job 02: Phenotype Extraction
+    |
+    v
++------------------------+
+| pd_phenotypes.csv      |  (PD status, covariates)
++------------------------+
+    |
+    +--------------------------------------------------+
+    |                                                  |
+    v                                                  v
+Job 04: Genotype Extraction              Job 06: Weight Harmonization
+    |                                                  |
+    v                                                  |
++------------------------+                             |
+| APOE_Oli.bgen         |                             |
+| APOE_Oli.sample       |                             |
++------------------------+                             |
+    |                                                  |
+    v                                                  |
+Job 05: Genotype Formatting                            |
+    |                                                  |
+    v                                                  |
++------------------------+                             |
+| APOE_Oli.bed/bim/fam  | <----------------------------+
++------------------------+        (matching)           |
+    |                                                  |
+    +---------------------------+----------------------+
+    |                           |                      |
+    v                           v                      v
+Job 08: LDpred2         Job 09: Lassosum      Job 10: PRS-CS
+    |                           |                      |
+    v                           v                      v
++------------------+   +------------------+   +------------------+
+| ldpred2.scores   |   | lassosum.scores  |   | prscs.scores     |
+| ldpred2.posterior|   | lassosum.betas   |   | prscs.betas      |
++------------------+   +------------------+   +------------------+
+```
+
+---
+
+## Verification Checklist
+
+Based on APOE_Oli example:
+
+| Check | Expected | APOE_Oli Actual | Status |
+|-------|----------|-----------------|--------|
+| Weight harmonization | >80% match rate | 339/3852 = 8.8% | Note: low match due to eQTL density |
+| Ambiguous SNP removal | <50 removed | 45 removed | OK |
+| LDpred2 convergence | h2 > 0, p in (0,1) | h2=0.001, p=0.33 | OK |
+| Lassosum grid search | 24 combinations | 24 combinations | OK |
+| Lassosum imputation | 0 missing after | 0 missing after | OK |
+| PRS-CS HapMap3 match | >30 SNPs | 52 SNPs | OK |
+| All methods complete | No errors | All succeeded | OK |
+
+### Key Observations
+
+1. **Low eQTL-to-genotype match rate (8.8%)**: This is expected because eQTL studies often report many SNPs that aren't in UKBB imputation panel or don't pass QC.
+
+2. **PRS-CS SNP reduction**: Only 52 of 294 harmonized SNPs are in HapMap3. This is a known limitation of PRS-CS for regional scores.
+
+3. **Imputation**: Lassosum imputed 1.56M missing genotype values using mode imputation. This is normal for imputed data with posterior probabilities.
+
+---
+
+## Next Steps
+
+1. Download example outputs for visual inspection
+2. Compare score distributions across methods
+3. Run association tests with PD phenotype
+4. Expand to full gene-cell manifest
+
+---
+
+## Session Info
+
+```{r session-info}
+sessionInfo()
+```

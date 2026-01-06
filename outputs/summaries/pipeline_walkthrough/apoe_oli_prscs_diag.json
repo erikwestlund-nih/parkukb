@@ -1,0 +1,22 @@
+{
+  "gene": "APOE",
+  "cell_type": "Oli",
+  "chromosomes": "19",
+  "total_weight_snps": 339,
+  "matched_snps": 294,
+  "unmatched_snps": 45,
+  "rsid_mapped": 52,
+  "flipped_alleles": 0,
+  "swapped_alleles": 0,
+  "n_eff_mean": 424,
+  "n_eff_sd": 0,
+  "ld_reference_generated": false,
+  "ld_reference_prefix": "/opt/prscs/ref/ldblk_1kg_eur",
+  "phi_summaries": [
+    {
+      "label": "phi_auto",
+      "matched_variants": 52,
+      "phi_value": null
+    }
+  ]
+}

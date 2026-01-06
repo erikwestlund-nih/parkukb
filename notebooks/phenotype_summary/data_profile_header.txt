@@ -1,0 +1,50 @@
+================================================================
+UKBB PARKINSON'S DISEASE PHENOTYPE DATA PROFILE
+================================================================
+
+Generated: 2025-10-25 17:56:25
+Processing Version: 2.0.0
+Input File: participant_data.csv
+Output Prefix: pd_phenotypes
+Source Dataset: project-Gy94B3jJzG9B3Kx56Q8y60Ff:record-GyJ848QJxkV9bbg0qq92JfXV
+
+================================================================
+1. DATASET DIMENSIONS
+================================================================
+
+Total Rows (Participants): 502,129
+Total Columns (Variables): 44
+Memory Size: 155.33 MB
+
+================================================================
+2. COLUMN INVENTORY AND DATA TYPES
+================================================================
+
+Column 1: eid
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 2: pd_status
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 3: pd_incident
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 4: pd_prevalent
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 5: pd_all_cause
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 6: pd_all_cause_incident
+  Type: integer
+  Non-Missing: 502,129 (100.0%)

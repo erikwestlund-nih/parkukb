@@ -1,0 +1,106 @@
+{
+  "name": "parkukb_v2_extract_genotypes",
+  "title": "ParkUKB Genotype Extraction and Formatting (v2)",
+  "summary": "Extract and format genotypes from UK Biobank BGEN files for PRS analyses",
+  "dxapi": "1.0.0",
+  "version": "1.0.0",
+  "inputSpec": [
+    {
+      "name": "manifest",
+      "label": "Gene-cell manifest file",
+      "class": "file",
+      "optional": false,
+      "patterns": ["*.csv"],
+      "help": "Gene-cell manifest with chromosome, gene, cell_type, window_start, window_end columns"
+    },
+    {
+      "name": "chromosome",
+      "label": "Chromosome to process",
+      "class": "string",
+      "optional": false,
+      "help": "Chromosome number to extract (1-22, X, Y, MT)"
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "extraction_summary",
+      "label": "Extraction QC summary",
+      "class": "file",
+      "patterns": ["*.txt"],
+      "help": "Summary of extraction success/failure counts and file sizes"
+    },
+    {
+      "name": "qc_files",
+      "label": "Per-combination QC files",
+      "class": "array:file",
+      "optional": true,
+      "patterns": ["*.txt"],
+      "help": "Individual QC files for each gene-cell combination"
+    },
+    {
+      "name": "prsice2_files",
+      "label": "PRSice2 format genotypes",
+      "class": "array:file",
+      "optional": true,
+      "patterns": ["*.bgen", "*.sample"],
+      "help": "BGEN and sample files for PRSice2"
+    },
+    {
+      "name": "plink_files",
+      "label": "PLINK format genotypes",
+      "class": "array:file",
+      "optional": true,
+      "patterns": ["*.bed", "*.bim", "*.fam"],
+      "help": "PLINK binary files (bed/bim/fam)"
+    },
+    {
+      "name": "ldpred2_files",
+      "label": "LDpred2 variant files",
+      "class": "array:file",
+      "optional": true,
+      "patterns": ["*.txt"],
+      "help": "Variant files for LDpred2 (snp_id, rsid, a1, a2)"
+    },
+    {
+      "name": "weight_templates",
+      "label": "Weight file templates",
+      "class": "array:file",
+      "optional": true,
+      "patterns": ["*.txt"],
+      "help": "Placeholder weight files for Job 05"
+    }
+  ],
+  "runSpec": {
+    "timeoutPolicy": {
+      "*": {
+        "hours": 6
+      }
+    },
+    "interpreter": "bash",
+    "file": "src/extract_genotypes.sh",
+    "assetDepends": [
+      {
+        "id": "record-GJBj91QJ80X0fpQ8F7ZBkvXk"
+      }
+    ]
+  },
+  "access": {
+    "network": ["*"],
+    "allProjects": "VIEW",
+    "developer": true
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem1_ssd2_v2_x8"
+        }
+      }
+    }
+  },
+  "details": {
+    "upstreamProjects": [],
+    "upstreamVersion": 0,
+    "whatsNew": "Version 1.0.0 - Initial release. Extracts genotypes for all gene-cell combinations on a chromosome, generates BGEN/PLINK/LDpred2 formats, creates QC summaries and weight templates."
+  }
+}

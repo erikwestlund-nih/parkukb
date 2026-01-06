@@ -1,0 +1,19 @@
+cell_type,full_name,category,description
+Ast,Astrocytes,brain,Star-shaped glial cells that provide metabolic and structural support to neurons
+End,Endothelial cells,brain,Cells lining cerebral blood vessels and maintaining the blood-brain barrier
+Exc,Excitatory neurons,brain,Glutamatergic neurons that increase firing probability in target cells
+Inh,Inhibitory neurons,brain,GABAergic neurons that dampen activity in downstream neurons
+Mic,Microglia,brain,Resident immune cells of the CNS responsible for surveillance and debris clearance
+Oli,Oligodendrocytes,brain,Myelinating glial cells that ensheath axons in the central nervous system
+OPC,Oligodendrocyte precursor cells,brain,Progenitor cells that differentiate into mature oligodendrocytes
+cd4nc,CD4+ naive/central memory T cells,immune,CD4-positive T cells with a naive or central-memory phenotype
+cd4sox4,CD4+ SOX4+ T cells,immune,SOX4-enriched CD4-positive T cells implicated in neuroinflammatory signaling
+cd8et,CD8+ effector T cells,immune,Cytotoxic effector T cells with high inflammatory activity
+cd8nc,CD8+ naive/central memory T cells,immune,CD8-positive T cells with a naive or central-memory phenotype
+cd8s100b,CD8+ S100B+ T cells,immune,CD8-positive T cells expressing S100B associated with neuroimmune signaling
+dc,Dendritic cells,immune,Professional antigen-presenting cells coordinating adaptive immune responses
+monoc,Classical monocytes,immune,CD14++ classical monocytes involved in pathogen clearance
+mononc,Non-classical monocytes,immune,CD16+ patrolling monocytes involved in vascular surveillance
+nk,Natural killer cells,immune,Innate lymphocytes capable of cytotoxic responses to infected or transformed cells
+nkr,Resting natural killer cells,immune,Resting-state NK cells with lower activation signature
+plasma,Plasma B cells,immune,Terminally differentiated antibody-secreting B cells

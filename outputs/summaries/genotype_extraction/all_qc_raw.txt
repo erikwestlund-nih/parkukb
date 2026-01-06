@@ -1,0 +1,2267 @@
+Gene: ATG5
+Cell_Type: bcell
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_bcell.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:06Z
+---
+Gene: ATG5
+Cell_Type: End
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_End.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:09Z
+---
+Gene: ATG5
+Cell_Type: Ast
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Ast.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:09Z
+---
+Gene: ATG5
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_VLMC.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:09Z
+---
+Gene: ATG5
+Cell_Type: OPC
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_OPC.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:10Z
+---
+Gene: ATG5
+Cell_Type: Oli
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Oli.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:10Z
+---
+Gene: ATG5
+Cell_Type: bmem
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_bmem.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:11Z
+---
+Gene: ATG5
+Cell_Type: Inh
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Inh.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:13Z
+---
+Gene: CNR1
+Cell_Type: Exc
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Exc.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:06:39Z
+---
+Gene: CNR1
+Cell_Type: bmem
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_bmem.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:06:39Z
+---
+Gene: CNR1
+Cell_Type: Ast
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Ast.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:06:39Z
+---
+Gene: CNR1
+Cell_Type: End
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_End.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:06:39Z
+---
+Gene: CNR1
+Cell_Type: bcell
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_bcell.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:06:39Z
+---
+Gene: ATG5
+Cell_Type: Per
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Per.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:05Z
+---
+Gene: CNR1
+Cell_Type: OPC
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_OPC.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:47:26Z
+---
+Gene: CNR1
+Cell_Type: Per
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Per.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:47:26Z
+---
+Gene: CNR1
+Cell_Type: Mic
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Mic.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:47:26Z
+---
+Gene: CNR1
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_VLMC.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:47:26Z
+---
+Gene: ESR1
+Cell_Type: End
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_End.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:31Z
+---
+Gene: ESR1
+Cell_Type: bmem
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_bmem.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:31Z
+---
+Gene: ESR1
+Cell_Type: bcell
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_bcell.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:33Z
+---
+Gene: ESR1
+Cell_Type: OPC
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_OPC.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:35Z
+---
+Gene: ESR1
+Cell_Type: Mic
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_Mic.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:36Z
+---
+Gene: ESR1
+Cell_Type: Oli
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_Oli.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:37Z
+---
+Gene: ESR1
+Cell_Type: Exc
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_Exc.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:37Z
+---
+Gene: ESR1
+Cell_Type: Per
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_Per.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:39Z
+---
+Gene: ESR1
+Cell_Type: Ast
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_Ast.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:41Z
+---
+Gene: ATG5
+Cell_Type: Mic
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Mic.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:13Z
+---
+Gene: ATG5
+Cell_Type: Exc
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Exc.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:30Z
+---
+Gene: CNR1
+Cell_Type: Inh
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Inh.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:47:26Z
+---
+Gene: CNR1
+Cell_Type: Oli
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Oli.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:47:26Z
+---
+Gene: FOXO3
+Cell_Type: bcell
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_bcell.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: ESR1
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_VLMC.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T14:09:05Z
+---
+Gene: ESR1
+Cell_Type: Inh
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_Inh.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:48Z
+---
+Gene: FOXO3
+Cell_Type: Exc
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_Exc.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: OPC
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_OPC.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: Mic
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_Mic.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: Oli
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_Oli.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_VLMC.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: Inh
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_Inh.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: Per
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_Per.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: Ast
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_Ast.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: bmem
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_bmem.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: FOXO3
+Cell_Type: End
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_End.bgen
+File_Size_Bytes: 276240314
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T13:16:06Z
+---
+Gene: TFEB
+Cell_Type: Ast
+Chromosome: 6
+Genomic_Window: 6:41551716-41803997
+BGEN_File: /outputs/extracted_genotypes/chr6/TFEB_Ast.bgen
+File_Size_Bytes: 267840459
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:17:44Z
+---
+Gene: TFEB
+Cell_Type: bcell
+Chromosome: 6
+Genomic_Window: 6:41551716-41803997
+BGEN_File: /outputs/extracted_genotypes/chr6/TFEB_bcell.bgen
+File_Size_Bytes: 267840459
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:17:44Z
+---
+Gene: TFEB
+Cell_Type: Exc
+Chromosome: 6
+Genomic_Window: 6:41551716-41803997
+BGEN_File: /outputs/extracted_genotypes/chr6/TFEB_Exc.bgen
+File_Size_Bytes: 267840459
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:17:44Z
+---
+Gene: TFEB
+Cell_Type: bmem
+Chromosome: 6
+Genomic_Window: 6:41551716-41803997
+BGEN_File: /outputs/extracted_genotypes/chr6/TFEB_bmem.bgen
+File_Size_Bytes: 267840459
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:17:44Z
+---
+Gene: TFEB
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:41551716-41803997
+BGEN_File: /outputs/extracted_genotypes/chr6/TFEB_VLMC.bgen
+File_Size_Bytes: 267840459
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:17:44Z
+---
+Gene: TNF
+Cell_Type: bmem
+Chromosome: 6
+Genomic_Window: 6:31443344-31646113
+BGEN_File: /outputs/extracted_genotypes/chr6/TNF_bmem.bgen
+File_Size_Bytes: 262730504
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:21:06Z
+---
+Gene: ESR2
+Cell_Type: Per
+Chromosome: 14
+Genomic_Window: 14:64450950-64904830
+BGEN_File: /outputs/extracted_genotypes/chr14/ESR2_Per.bgen
+File_Size_Bytes: 367940223
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:26:36Z
+---
+Gene: APOE
+Cell_Type: VLMC
+Chromosome: 19
+Genomic_Window: 19:45309011-45512650
+BGEN_File: /outputs/extracted_genotypes/chr19/APOE_VLMC.bgen
+File_Size_Bytes: 277031267
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:48:38Z
+---
+Gene: NFKB1
+Cell_Type: Oli
+Chromosome: 4
+Genomic_Window: 4:103322486-103638459
+BGEN_File: /outputs/extracted_genotypes/chr4/NFKB1_Oli.bgen
+File_Size_Bytes: 270902377
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:55:50Z
+---
+Gene: CDK5
+Cell_Type: OPC
+Chromosome: 7
+Genomic_Window: 7:150650899-150855617
+BGEN_File: /outputs/extracted_genotypes/chr7/CDK5_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:02:11Z
+---
+Gene: ALDH2
+Cell_Type: Oli
+Chromosome: 12
+Genomic_Window: 12:112104691-112347782
+BGEN_File: /outputs/extracted_genotypes/chr12/ALDH2_Oli.bgen
+File_Size_Bytes: 129632577
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:49:30Z
+---
+Gene: ACVR1
+Cell_Type: OPC
+Chromosome: 2
+Genomic_Window: 2:158492958-158832374
+BGEN_File: /outputs/extracted_genotypes/chr2/ACVR1_OPC.bgen
+File_Size_Bytes: 295570449
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:50:44Z
+---
+Gene: HIF1A
+Cell_Type: Exc
+Chromosome: 14
+Genomic_Window: 14:62062231-62314976
+BGEN_File: /outputs/extracted_genotypes/chr14/HIF1A_Exc.bgen
+File_Size_Bytes: 229636680
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:41:02Z
+---
+Gene: CLN3
+Cell_Type: VLMC
+Chromosome: 16
+Genomic_Window: 16:28377983-28606896
+BGEN_File: /outputs/extracted_genotypes/chr16/CLN3_VLMC.bgen
+File_Size_Bytes: 147443925
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:59:35Z
+---
+Gene: NAMPT
+Cell_Type: bcell
+Chromosome: 7
+Genomic_Window: 7:105788731-106026772
+BGEN_File: /outputs/extracted_genotypes/chr7/NAMPT_bcell.bgen
+File_Size_Bytes: 246905946
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T01:09:13Z
+---
+Gene: COMT
+Cell_Type: End
+Chromosome: 22
+Genomic_Window: 22:19829130-20057498
+BGEN_File: /outputs/extracted_genotypes/chr22/COMT_End.bgen
+File_Size_Bytes: 249064076
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:51:05Z
+---
+Gene: GRM5
+Cell_Type: Ast
+Chromosome: 11
+Genomic_Window: 11:88137744-88899113
+BGEN_File: /outputs/extracted_genotypes/chr11/GRM5_Ast.bgen
+File_Size_Bytes: 693790148
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 693790148 bytes
+Timestamp: 2025-10-27T17:38:53Z
+---
+Gene: GRM5
+Cell_Type: VLMC
+Chromosome: 11
+Genomic_Window: 11:88137744-88899113
+BGEN_File: /outputs/extracted_genotypes/chr11/GRM5_VLMC.bgen
+File_Size_Bytes: 747995550
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 747995550 bytes
+Timestamp: 2025-10-29T00:19:38Z
+---
+Gene: LINGO1
+Cell_Type: Ast
+Chromosome: 15
+Genomic_Window: 15:77805369-78213242
+BGEN_File: /outputs/extracted_genotypes/chr15/LINGO1_Ast.bgen
+File_Size_Bytes: 501823227
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:11:54Z
+---
+Gene: IL6
+Cell_Type: Ast
+Chromosome: 7
+Genomic_Window: 7:22665503-22871621
+BGEN_File: /outputs/extracted_genotypes/chr7/IL6_Ast.bgen
+File_Size_Bytes: 230844277
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:09Z
+---
+Gene: PPARA
+Cell_Type: OPC
+Chromosome: 22
+Genomic_Window: 22:46446424-46739653
+BGEN_File: /outputs/extracted_genotypes/chr22/PPARA_OPC.bgen
+File_Size_Bytes: 341900340
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:17:37Z
+---
+Gene: MET
+Cell_Type: Exc
+Chromosome: 7
+Genomic_Window: 7:116212444-116538440
+BGEN_File: /outputs/extracted_genotypes/chr7/MET_Exc.bgen
+File_Size_Bytes: 207276486
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:40Z
+---
+Gene: KEAP1
+Cell_Type: bmem
+Chromosome: 19
+Genomic_Window: 19:10496796-10714417
+BGEN_File: /outputs/extracted_genotypes/chr19/KEAP1_bmem.bgen
+File_Size_Bytes: 215277433
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:47:09Z
+---
+Gene: CCR3
+Cell_Type: Oli
+Chromosome: 3
+Genomic_Window: 3:46105096-46408197
+BGEN_File: /outputs/extracted_genotypes/chr3/CCR3_Oli.bgen
+File_Size_Bytes: 257411296
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:04:08Z
+---
+Gene: BECN1
+Cell_Type: Oli
+Chromosome: 17
+Genomic_Window: 17:40862152-41085367
+BGEN_File: /outputs/extracted_genotypes/chr17/BECN1_Oli.bgen
+File_Size_Bytes: 132872706
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:51:29Z
+---
+Gene: NAMPT
+Cell_Type: Exc
+Chromosome: 7
+Genomic_Window: 7:105788731-106026772
+BGEN_File: /outputs/extracted_genotypes/chr7/NAMPT_Exc.bgen
+File_Size_Bytes: 246905946
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T01:09:14Z
+---
+Gene: ATG5
+Cell_Type: Mic
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Mic.bgen
+File_Size_Bytes: 295263123
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:18:13Z
+---
+Gene: PTGS2
+Cell_Type: Per
+Chromosome: 1
+Genomic_Window: 1:186540923-186749559
+BGEN_File: /outputs/extracted_genotypes/chr1/PTGS2_Per.bgen
+File_Size_Bytes: 160852598
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:14:32Z
+---
+Gene: ADA
+Cell_Type: Exc
+Chromosome: 20
+Genomic_Window: 20:43148163-43380874
+BGEN_File: /outputs/extracted_genotypes/chr20/ADA_Exc.bgen
+File_Size_Bytes: 214295808
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:35:12Z
+---
+Gene: IL6
+Cell_Type: Exc
+Chromosome: 7
+Genomic_Window: 7:22665503-22871621
+BGEN_File: /outputs/extracted_genotypes/chr7/IL6_Exc.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:52:18Z
+---
+Gene: FOXO3
+Cell_Type: bcell
+Chromosome: 6
+Genomic_Window: 6:108781038-109105977
+BGEN_File: /outputs/extracted_genotypes/chr6/FOXO3_bcell.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:31:24Z
+---
+Gene: MC5R
+Cell_Type: Mic
+Chromosome: 18
+Genomic_Window: 18:13724154-13926861
+BGEN_File: /outputs/extracted_genotypes/chr18/MC5R_Mic.bgen
+File_Size_Bytes: 221219657
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:41:45Z
+---
+Gene: CACNA1D
+Cell_Type: Mic
+Chromosome: 3
+Genomic_Window: 3:53428683-53947760
+BGEN_File: /outputs/extracted_genotypes/chr3/CACNA1D_Mic.bgen
+File_Size_Bytes: 441659840
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:23:41Z
+---
+Gene: ATP6V0A1
+Cell_Type: Per
+Chromosome: 17
+Genomic_Window: 17:40510862-40774629
+BGEN_File: /outputs/extracted_genotypes/chr17/ATP6V0A1_Per.bgen
+File_Size_Bytes: 196582131
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:16:53Z
+---
+Gene: GLUD1
+Cell_Type: OPC
+Chromosome: 10
+Genomic_Window: 10:88710243-88954623
+BGEN_File: /outputs/extracted_genotypes/chr10/GLUD1_OPC.bgen
+File_Size_Bytes: 228206503
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:43:43Z
+---
+Gene: HIF1A
+Cell_Type: bmem
+Chromosome: 14
+Genomic_Window: 14:62062231-62314976
+BGEN_File: /outputs/extracted_genotypes/chr14/HIF1A_bmem.bgen
+File_Size_Bytes: 229636680
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:41:05Z
+---
+Gene: IDO1
+Cell_Type: VLMC
+Chromosome: 8
+Genomic_Window: 8:39659794-39885963
+BGEN_File: /outputs/extracted_genotypes/chr8/IDO1_VLMC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:50:46Z
+---
+Gene: GDNF
+Cell_Type: OPC
+Chromosome: 5
+Genomic_Window: 5:37712779-37939788
+BGEN_File: /outputs/extracted_genotypes/chr5/GDNF_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:39:59Z
+---
+Gene: BECN1
+Cell_Type: Oli
+Chromosome: 17
+Genomic_Window: 17:40862152-41085367
+BGEN_File: /outputs/extracted_genotypes/chr17/BECN1_Oli.bgen
+File_Size_Bytes: 133171521
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:23:27Z
+---
+Gene: COMT
+Cell_Type: Ast
+Chromosome: 22
+Genomic_Window: 22:19829130-20057498
+BGEN_File: /outputs/extracted_genotypes/chr22/COMT_Ast.bgen
+File_Size_Bytes: 249064076
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:51:05Z
+---
+Gene: SQSTM1
+Cell_Type: End
+Chromosome: 5
+Genomic_Window: 5:179133388-179365078
+BGEN_File: /outputs/extracted_genotypes/chr5/SQSTM1_End.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:37:19Z
+---
+Gene: AKT2
+Cell_Type: Exc
+Chromosome: 19
+Genomic_Window: 19:40636224-40891443
+BGEN_File: /outputs/extracted_genotypes/chr19/AKT2_Exc.bgen
+File_Size_Bytes: 208840062
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:42:04Z
+---
+Gene: CNR1
+Cell_Type: End
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_End.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:22:47Z
+---
+Gene: CSF1R
+Cell_Type: Mic
+Chromosome: 5
+Genomic_Window: 5:149332854-149592935
+BGEN_File: /outputs/extracted_genotypes/chr5/CSF1R_Mic.bgen
+File_Size_Bytes: 246703203
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:23:31Z
+---
+Gene: FKBP1A
+Cell_Type: bcell
+Chromosome: 20
+Genomic_Window: 20:1249622-1473806
+BGEN_File: /outputs/extracted_genotypes/chr20/FKBP1A_bcell.bgen
+File_Size_Bytes: 233951493
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:25:30Z
+---
+Gene: ACP2
+Cell_Type: Mic
+Chromosome: 11
+Genomic_Window: 11:47160853-47370457
+BGEN_File: /outputs/extracted_genotypes/chr11/ACP2_Mic.bgen
+File_Size_Bytes: 151879650
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:39:09Z
+---
+Gene: COMT
+Cell_Type: Exc
+Chromosome: 22
+Genomic_Window: 22:19829130-20057498
+BGEN_File: /outputs/extracted_genotypes/chr22/COMT_Exc.bgen
+File_Size_Bytes: 249064076
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:50:56Z
+---
+Gene: PPARA
+Cell_Type: Inh
+Chromosome: 22
+Genomic_Window: 22:46446424-46739653
+BGEN_File: /outputs/extracted_genotypes/chr22/PPARA_Inh.bgen
+File_Size_Bytes: 360109676
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:25:32Z
+---
+Gene: IL6
+Cell_Type: bmem
+Chromosome: 7
+Genomic_Window: 7:22665503-22871621
+BGEN_File: /outputs/extracted_genotypes/chr7/IL6_bmem.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:52:06Z
+---
+Gene: HIF1A
+Cell_Type: Inh
+Chromosome: 14
+Genomic_Window: 14:62062231-62314976
+BGEN_File: /outputs/extracted_genotypes/chr14/HIF1A_Inh.bgen
+File_Size_Bytes: 229636680
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:41:02Z
+---
+Gene: KIT
+Cell_Type: bcell
+Chromosome: 4
+Genomic_Window: 4:55424085-55706881
+BGEN_File: /outputs/extracted_genotypes/chr4/KIT_bcell.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:58:43Z
+---
+Gene: EGFR
+Cell_Type: Inh
+Chromosome: 7
+Genomic_Window: 7:54986714-55424313
+BGEN_File: /outputs/extracted_genotypes/chr7/EGFR_Inh.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:27:21Z
+---
+Gene: AKT2
+Cell_Type: Mic
+Chromosome: 19
+Genomic_Window: 19:40636224-40891443
+BGEN_File: /outputs/extracted_genotypes/chr19/AKT2_Mic.bgen
+File_Size_Bytes: 208840062
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:45:20Z
+---
+Gene: PRKN
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:161668452-163248803
+BGEN_File: /outputs/extracted_genotypes/chr6/PRKN_VLMC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:29:38Z
+---
+Gene: GLUD1
+Cell_Type: Ast
+Chromosome: 10
+Genomic_Window: 10:88710243-88954623
+BGEN_File: /outputs/extracted_genotypes/chr10/GLUD1_Ast.bgen
+File_Size_Bytes: 219854547
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:38:04Z
+---
+Gene: PTGS2
+Cell_Type: Exc
+Chromosome: 1
+Genomic_Window: 1:186540923-186749559
+BGEN_File: /outputs/extracted_genotypes/chr1/PTGS2_Exc.bgen
+File_Size_Bytes: 160852598
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:45:20Z
+---
+Gene: DRD3
+Cell_Type: Oli
+Chromosome: 3
+Genomic_Window: 3:113747499-114018254
+BGEN_File: /outputs/extracted_genotypes/chr3/DRD3_Oli.bgen
+File_Size_Bytes: 224829237
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:08:03Z
+---
+Gene: BECN1
+Cell_Type: Ast
+Chromosome: 17
+Genomic_Window: 17:40862152-41085367
+BGEN_File: /outputs/extracted_genotypes/chr17/BECN1_Ast.bgen
+File_Size_Bytes: 132872706
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:16:50Z
+---
+Gene: TNF
+Cell_Type: Exc
+Chromosome: 6
+Genomic_Window: 6:31443344-31646113
+BGEN_File: /outputs/extracted_genotypes/chr6/TNF_Exc.bgen
+File_Size_Bytes: 262730504
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:21:06Z
+---
+Gene: FYN
+Cell_Type: OPC
+Chromosome: 6
+Genomic_Window: 6:111881535-112294655
+BGEN_File: /outputs/extracted_genotypes/chr6/FYN_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:35:59Z
+---
+Gene: NOS1
+Cell_Type: bcell
+Chromosome: 12
+Genomic_Window: 12:117545947-117989975
+BGEN_File: /outputs/extracted_genotypes/chr12/NOS1_bcell.bgen
+File_Size_Bytes: 438406905
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:08:51Z
+---
+Gene: KCNJ6
+Cell_Type: Inh
+Chromosome: 21
+Genomic_Window: 21:38879678-39388749
+BGEN_File: /outputs/extracted_genotypes/chr21/KCNJ6_Inh.bgen
+File_Size_Bytes: 541971489
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 541971489 bytes
+Timestamp: 2025-10-27T17:46:19Z
+---
+Gene: APOE
+Cell_Type: bmem
+Chromosome: 19
+Genomic_Window: 19:45309011-45512650
+BGEN_File: /outputs/extracted_genotypes/chr19/APOE_bmem.bgen
+File_Size_Bytes: 277031267
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T19:00:46Z
+---
+Gene: ESR2
+Cell_Type: VLMC
+Chromosome: 14
+Genomic_Window: 14:64450950-64904830
+BGEN_File: /outputs/extracted_genotypes/chr14/ESR2_VLMC.bgen
+File_Size_Bytes: 367940223
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:26:42Z
+---
+Gene: SLC6A3
+Cell_Type: Exc
+Chromosome: 5
+Genomic_Window: 5:1292909-1545545
+BGEN_File: /outputs/extracted_genotypes/chr5/SLC6A3_Exc.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:33:14Z
+---
+Gene: DRD5
+Cell_Type: bmem
+Chromosome: 4
+Genomic_Window: 4:9683258-9885632
+BGEN_File: /outputs/extracted_genotypes/chr4/DRD5_bmem.bgen
+File_Size_Bytes: 266764724
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:01:06Z
+---
+Gene: HMOX1
+Cell_Type: Per
+Chromosome: 22
+Genomic_Window: 22:35676354-35890207
+BGEN_File: /outputs/extracted_genotypes/chr22/HMOX1_Per.bgen
+File_Size_Bytes: 284963883
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:49:23Z
+---
+Gene: LRRK2
+Cell_Type: Mic
+Chromosome: 12
+Genomic_Window: 12:40490546-40863087
+BGEN_File: /outputs/extracted_genotypes/chr12/LRRK2_Mic.bgen
+File_Size_Bytes: 337436696
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:12:05Z
+---
+Gene: GLUD1
+Cell_Type: VLMC
+Chromosome: 10
+Genomic_Window: 10:88710243-88954623
+BGEN_File: /outputs/extracted_genotypes/chr10/GLUD1_VLMC.bgen
+File_Size_Bytes: 219854547
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:39:09Z
+---
+Gene: MC5R
+Cell_Type: Ast
+Chromosome: 18
+Genomic_Window: 18:13724154-13926861
+BGEN_File: /outputs/extracted_genotypes/chr18/MC5R_Ast.bgen
+File_Size_Bytes: 214665085
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:00:32Z
+---
+Gene: HMOX1
+Cell_Type: Per
+Chromosome: 22
+Genomic_Window: 22:35676354-35890207
+BGEN_File: /outputs/extracted_genotypes/chr22/HMOX1_Per.bgen
+File_Size_Bytes: 268224017
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:41:45Z
+---
+Gene: MAOB
+Cell_Type: End
+Chromosome: X
+Genomic_Window: X:43525858-43841693
+BGEN_File: /outputs/extracted_genotypes/chrX/MAOB_End.bgen
+File_Size_Bytes: 130737733
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:24:26Z
+---
+Gene: NR3C1
+Cell_Type: Inh
+Chromosome: 5
+Genomic_Window: 5:142557496-142915077
+BGEN_File: /outputs/extracted_genotypes/chr5/NR3C1_Inh.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:13:10Z
+---
+Gene: DRD5
+Cell_Type: VLMC
+Chromosome: 4
+Genomic_Window: 4:9683258-9885632
+BGEN_File: /outputs/extracted_genotypes/chr4/DRD5_VLMC.bgen
+File_Size_Bytes: 266764724
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:59:30Z
+---
+Gene: ACHE
+Cell_Type: Mic
+Chromosome: 7
+Genomic_Window: 7:100387615-100594594
+BGEN_File: /outputs/extracted_genotypes/chr7/ACHE_Mic.bgen
+File_Size_Bytes: 192408226
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:04:10Z
+---
+Gene: CASP3
+Cell_Type: Oli
+Chromosome: 4
+Genomic_Window: 4:185448850-185670663
+BGEN_File: /outputs/extracted_genotypes/chr4/CASP3_Oli.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:02:34Z
+---
+Gene: AKT2
+Cell_Type: OPC
+Chromosome: 19
+Genomic_Window: 19:40636224-40891443
+BGEN_File: /outputs/extracted_genotypes/chr19/AKT2_OPC.bgen
+File_Size_Bytes: 215410888
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:46:39Z
+---
+Gene: HTR1A
+Cell_Type: bmem
+Chromosome: 5
+Genomic_Window: 5:63156183-63358334
+BGEN_File: /outputs/extracted_genotypes/chr5/HTR1A_bmem.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:48:54Z
+---
+Gene: PPARA
+Cell_Type: Inh
+Chromosome: 22
+Genomic_Window: 22:46446424-46739653
+BGEN_File: /outputs/extracted_genotypes/chr22/PPARA_Inh.bgen
+File_Size_Bytes: 341900340
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:13:12Z
+---
+Gene: ADORA2A
+Cell_Type: bmem
+Chromosome: 22
+Genomic_Window: 22:24713847-24938328
+BGEN_File: /outputs/extracted_genotypes/chr22/ADORA2A_bmem.bgen
+File_Size_Bytes: 150359907
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:39:39Z
+---
+Gene: KEAP1
+Cell_Type: bmem
+Chromosome: 19
+Genomic_Window: 19:10496796-10714417
+BGEN_File: /outputs/extracted_genotypes/chr19/KEAP1_bmem.bgen
+File_Size_Bytes: 215277433
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T20:24:14Z
+---
+Gene: HTR1A
+Cell_Type: Exc
+Chromosome: 5
+Genomic_Window: 5:63156183-63358334
+BGEN_File: /outputs/extracted_genotypes/chr5/HTR1A_Exc.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:48:50Z
+---
+Gene: FKBP1A
+Cell_Type: OPC
+Chromosome: 20
+Genomic_Window: 20:1249622-1473806
+BGEN_File: /outputs/extracted_genotypes/chr20/FKBP1A_OPC.bgen
+File_Size_Bytes: 244658759
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:44:57Z
+---
+Gene: DRD4
+Cell_Type: Exc
+Chromosome: 11
+Genomic_Window: 11:537293-740706
+BGEN_File: /outputs/extracted_genotypes/chr11/DRD4_Exc.bgen
+File_Size_Bytes: 250671429
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:24:02Z
+---
+Gene: NAMPT
+Cell_Type: Ast
+Chromosome: 7
+Genomic_Window: 7:105788731-106026772
+BGEN_File: /outputs/extracted_genotypes/chr7/NAMPT_Ast.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:37:42Z
+---
+Gene: ACVR1
+Cell_Type: Mic
+Chromosome: 2
+Genomic_Window: 2:158492958-158832374
+BGEN_File: /outputs/extracted_genotypes/chr2/ACVR1_Mic.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:10:39Z
+---
+Gene: CASP3
+Cell_Type: Ast
+Chromosome: 4
+Genomic_Window: 4:185448850-185670663
+BGEN_File: /outputs/extracted_genotypes/chr4/CASP3_Ast.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:02:44Z
+---
+Gene: CNR2
+Cell_Type: Inh
+Chromosome: 1
+Genomic_Window: 1:24097016-24385549
+BGEN_File: /outputs/extracted_genotypes/chr1/CNR2_Inh.bgen
+File_Size_Bytes: 330649461
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:58:32Z
+---
+Gene: ADA
+Cell_Type: Per
+Chromosome: 20
+Genomic_Window: 20:43148163-43380874
+BGEN_File: /outputs/extracted_genotypes/chr20/ADA_Per.bgen
+File_Size_Bytes: 205556910
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:05:30Z
+---
+Gene: GABRG2
+Cell_Type: bmem
+Chromosome: 5
+Genomic_Window: 5:161394546-161682542
+BGEN_File: /outputs/extracted_genotypes/chr5/GABRG2_bmem.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:37:58Z
+---
+Gene: AGTR1
+Cell_Type: Mic
+Chromosome: 3
+Genomic_Window: 3:148315571-148560795
+BGEN_File: /outputs/extracted_genotypes/chr3/AGTR1_Mic.bgen
+File_Size_Bytes: 260534379
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:58:24Z
+---
+Gene: LINGO1
+Cell_Type: Mic
+Chromosome: 15
+Genomic_Window: 15:77805369-78213242
+BGEN_File: /outputs/extracted_genotypes/chr15/LINGO1_Mic.bgen
+File_Size_Bytes: 467668117
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:53:44Z
+---
+Gene: MAPK8
+Cell_Type: OPC
+Chromosome: 10
+Genomic_Window: 10:49414698-49747403
+BGEN_File: /outputs/extracted_genotypes/chr10/MAPK8_OPC.bgen
+File_Size_Bytes: 253619194
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:02:34Z
+---
+Gene: DRD5
+Cell_Type: VLMC
+Chromosome: 4
+Genomic_Window: 4:9683258-9885632
+BGEN_File: /outputs/extracted_genotypes/chr4/DRD5_VLMC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:28:29Z
+---
+Gene: MAPK8
+Cell_Type: bmem
+Chromosome: 10
+Genomic_Window: 10:49414698-49747403
+BGEN_File: /outputs/extracted_genotypes/chr10/MAPK8_bmem.bgen
+File_Size_Bytes: 253619194
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:01:31Z
+---
+Gene: ATG5
+Cell_Type: Mic
+Chromosome: 6
+Genomic_Window: 6:106532351-106873666
+BGEN_File: /outputs/extracted_genotypes/chr6/ATG5_Mic.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:17:29Z
+---
+Gene: ESR1
+Cell_Type: Inh
+Chromosome: 6
+Genomic_Window: 6:151877826-152550754
+BGEN_File: /outputs/extracted_genotypes/chr6/ESR1_Inh.bgen
+File_Size_Bytes: 642198235
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 642198235 bytes
+Timestamp: 2025-10-29T12:44:48Z
+---
+Gene: SLC6A3
+Cell_Type: End
+Chromosome: 5
+Genomic_Window: 5:1292909-1545545
+BGEN_File: /outputs/extracted_genotypes/chr5/SLC6A3_End.bgen
+File_Size_Bytes: 361706269
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:28:27Z
+---
+Gene: VEGFA
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:43637921-43854224
+BGEN_File: /outputs/extracted_genotypes/chr6/VEGFA_VLMC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:43:39Z
+---
+Gene: CACNA1D
+Cell_Type: End
+Chromosome: 3
+Genomic_Window: 3:53428683-53947760
+BGEN_File: /outputs/extracted_genotypes/chr3/CACNA1D_End.bgen
+File_Size_Bytes: 441659840
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:25:51Z
+---
+Gene: FKBP1A
+Cell_Type: Oli
+Chromosome: 20
+Genomic_Window: 20:1249622-1473806
+BGEN_File: /outputs/extracted_genotypes/chr20/FKBP1A_Oli.bgen
+File_Size_Bytes: 233951493
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:25:15Z
+---
+Gene: KEAP1
+Cell_Type: Ast
+Chromosome: 19
+Genomic_Window: 19:10496796-10714417
+BGEN_File: /outputs/extracted_genotypes/chr19/KEAP1_Ast.bgen
+File_Size_Bytes: 215277433
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:47:08Z
+---
+Gene: ACP2
+Cell_Type: bcell
+Chromosome: 11
+Genomic_Window: 11:47160853-47370457
+BGEN_File: /outputs/extracted_genotypes/chr11/ACP2_bcell.bgen
+File_Size_Bytes: 151879650
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:39:09Z
+---
+Gene: DRD1
+Cell_Type: bmem
+Chromosome: 5
+Genomic_Window: 5:174767042-174971211
+BGEN_File: /outputs/extracted_genotypes/chr5/DRD1_bmem.bgen
+File_Size_Bytes: 253811044
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:23:15Z
+---
+Gene: HTR2A
+Cell_Type: Mic
+Chromosome: 13
+Genomic_Window: 13:47305685-47571169
+BGEN_File: /outputs/extracted_genotypes/chr13/HTR2A_Mic.bgen
+File_Size_Bytes: 280062397
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:41:48Z
+---
+Gene: ACVR1
+Cell_Type: End
+Chromosome: 2
+Genomic_Window: 2:158492958-158832374
+BGEN_File: /outputs/extracted_genotypes/chr2/ACVR1_End.bgen
+File_Size_Bytes: 295570449
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:54:29Z
+---
+Gene: KEAP1
+Cell_Type: Oli
+Chromosome: 19
+Genomic_Window: 19:10496796-10714417
+BGEN_File: /outputs/extracted_genotypes/chr19/KEAP1_Oli.bgen
+File_Size_Bytes: 215277433
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:47:08Z
+---
+Gene: NOS1
+Cell_Type: Per
+Chromosome: 12
+Genomic_Window: 12:117545947-117989975
+BGEN_File: /outputs/extracted_genotypes/chr12/NOS1_Per.bgen
+File_Size_Bytes: 471460362
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:37Z
+---
+Gene: MET
+Cell_Type: End
+Chromosome: 7
+Genomic_Window: 7:116212444-116538440
+BGEN_File: /outputs/extracted_genotypes/chr7/MET_End.bgen
+File_Size_Bytes: 207276486
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:38Z
+---
+Gene: KCNJ6
+Cell_Type: Mic
+Chromosome: 21
+Genomic_Window: 21:38879678-39388749
+BGEN_File: /outputs/extracted_genotypes/chr21/KCNJ6_Mic.bgen
+File_Size_Bytes: 586089530
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 586089530 bytes
+Timestamp: 2025-10-28T23:15:35Z
+---
+Gene: CSF1R
+Cell_Type: End
+Chromosome: 5
+Genomic_Window: 5:149332854-149592935
+BGEN_File: /outputs/extracted_genotypes/chr5/CSF1R_End.bgen
+File_Size_Bytes: 246703203
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:23:58Z
+---
+Gene: CLN3
+Cell_Type: bcell
+Chromosome: 16
+Genomic_Window: 16:28377983-28606896
+BGEN_File: /outputs/extracted_genotypes/chr16/CLN3_bcell.bgen
+File_Size_Bytes: 147443925
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:58:48Z
+---
+Gene: ADORA2A
+Cell_Type: Inh
+Chromosome: 22
+Genomic_Window: 22:24713847-24938328
+BGEN_File: /outputs/extracted_genotypes/chr22/ADORA2A_Inh.bgen
+File_Size_Bytes: 149729041
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:05:18Z
+---
+Gene: IL6
+Cell_Type: bmem
+Chromosome: 7
+Genomic_Window: 7:22665503-22871621
+BGEN_File: /outputs/extracted_genotypes/chr7/IL6_bmem.bgen
+File_Size_Bytes: 230844277
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:09Z
+---
+Gene: SNCA
+Cell_Type: bmem
+Chromosome: 4
+Genomic_Window: 4:90545250-90859466
+BGEN_File: /outputs/extracted_genotypes/chr4/SNCA_bmem.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:38:31Z
+---
+Gene: DRD4
+Cell_Type: bmem
+Chromosome: 11
+Genomic_Window: 11:537293-740706
+BGEN_File: /outputs/extracted_genotypes/chr11/DRD4_bmem.bgen
+File_Size_Bytes: 250671429
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:24:08Z
+---
+Gene: KCNJ6
+Cell_Type: Mic
+Chromosome: 21
+Genomic_Window: 21:38879678-39388749
+BGEN_File: /outputs/extracted_genotypes/chr21/KCNJ6_Mic.bgen
+File_Size_Bytes: 541971489
+Extraction_Status: SUCCESS
+WARNING: File size very large (>500 MB): 541971489 bytes
+Timestamp: 2025-10-27T17:46:27Z
+---
+Gene: PDGFRB
+Cell_Type: bcell
+Chromosome: 5
+Genomic_Window: 5:149393400-149635435
+BGEN_File: /outputs/extracted_genotypes/chr5/PDGFRB_bcell.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:15:05Z
+---
+Gene: ABCB1
+Cell_Type: bmem
+Chromosome: 7
+Genomic_Window: 7:87033175-87442611
+BGEN_File: /outputs/extracted_genotypes/chr7/ABCB1_bmem.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:39:09Z
+---
+Gene: DRD4
+Cell_Type: Per
+Chromosome: 11
+Genomic_Window: 11:537293-740706
+BGEN_File: /outputs/extracted_genotypes/chr11/DRD4_Per.bgen
+File_Size_Bytes: 263703678
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:50:52Z
+---
+Gene: KDR
+Cell_Type: Mic
+Chromosome: 4
+Genomic_Window: 4:55844644-56091756
+BGEN_File: /outputs/extracted_genotypes/chr4/KDR_Mic.bgen
+File_Size_Bytes: 286676464
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:01:06Z
+---
+Gene: KIT
+Cell_Type: Exc
+Chromosome: 4
+Genomic_Window: 4:55424085-55706881
+BGEN_File: /outputs/extracted_genotypes/chr4/KIT_Exc.bgen
+File_Size_Bytes: 281509241
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:56:27Z
+---
+Gene: KEAP1
+Cell_Type: Mic
+Chromosome: 19
+Genomic_Window: 19:10496796-10714417
+BGEN_File: /outputs/extracted_genotypes/chr19/KEAP1_Mic.bgen
+File_Size_Bytes: 215277433
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:47:17Z
+---
+Gene: GSK3B
+Cell_Type: bmem
+Chromosome: 3
+Genomic_Window: 3:119440170-119913264
+BGEN_File: /outputs/extracted_genotypes/chr3/GSK3B_bmem.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:44:53Z
+---
+Gene: CNR2
+Cell_Type: Oli
+Chromosome: 1
+Genomic_Window: 1:24097016-24385549
+BGEN_File: /outputs/extracted_genotypes/chr1/CNR2_Oli.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:16:54Z
+---
+Gene: MET
+Cell_Type: bmem
+Chromosome: 7
+Genomic_Window: 7:116212444-116538440
+BGEN_File: /outputs/extracted_genotypes/chr7/MET_bmem.bgen
+File_Size_Bytes: 207276486
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:50Z
+---
+Gene: ALDH2
+Cell_Type: Per
+Chromosome: 12
+Genomic_Window: 12:112104691-112347782
+BGEN_File: /outputs/extracted_genotypes/chr12/ALDH2_Per.bgen
+File_Size_Bytes: 126718277
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:38:59Z
+---
+Gene: CACNA1D
+Cell_Type: bmem
+Chromosome: 3
+Genomic_Window: 3:53428683-53947760
+BGEN_File: /outputs/extracted_genotypes/chr3/CACNA1D_bmem.bgen
+File_Size_Bytes: 441659840
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:22:56Z
+---
+Gene: ACVR1
+Cell_Type: Ast
+Chromosome: 2
+Genomic_Window: 2:158492958-158832374
+BGEN_File: /outputs/extracted_genotypes/chr2/ACVR1_Ast.bgen
+File_Size_Bytes: 295570449
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:51:14Z
+---
+Gene: ACVR1
+Cell_Type: VLMC
+Chromosome: 2
+Genomic_Window: 2:158492958-158832374
+BGEN_File: /outputs/extracted_genotypes/chr2/ACVR1_VLMC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:11:56Z
+---
+Gene: CNR1
+Cell_Type: Oli
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Oli.bgen
+File_Size_Bytes: 220575797
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T11:47:26Z
+---
+Gene: IL1B
+Cell_Type: Exc
+Chromosome: 2
+Genomic_Window: 2:113487328-113694480
+BGEN_File: /outputs/extracted_genotypes/chr2/IL1B_Exc.bgen
+File_Size_Bytes: 159416600
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:43:30Z
+---
+Gene: CACNA1D
+Cell_Type: Per
+Chromosome: 3
+Genomic_Window: 3:53428683-53947760
+BGEN_File: /outputs/extracted_genotypes/chr3/CACNA1D_Per.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:01:59Z
+---
+Gene: DRD2
+Cell_Type: Mic
+Chromosome: 11
+Genomic_Window: 11:113180318-113446413
+BGEN_File: /outputs/extracted_genotypes/chr11/DRD2_Mic.bgen
+File_Size_Bytes: 207707034
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:16:33Z
+---
+Gene: MAOB
+Cell_Type: Per
+Chromosome: X
+Genomic_Window: X:43525858-43841693
+BGEN_File: /outputs/extracted_genotypes/chrX/MAOB_Per.bgen
+File_Size_Bytes: 130737733
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:58:40Z
+---
+Gene: PTGS2
+Cell_Type: VLMC
+Chromosome: 1
+Genomic_Window: 1:186540923-186749559
+BGEN_File: /outputs/extracted_genotypes/chr1/PTGS2_VLMC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:35:20Z
+---
+Gene: PARK7
+Cell_Type: Oli
+Chromosome: 1
+Genomic_Window: 1:7914351-8145565
+BGEN_File: /outputs/extracted_genotypes/chr1/PARK7_Oli.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:16:49Z
+---
+Gene: IDO1
+Cell_Type: End
+Chromosome: 8
+Genomic_Window: 8:39659794-39885963
+BGEN_File: /outputs/extracted_genotypes/chr8/IDO1_End.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:49:29Z
+---
+Gene: GBA
+Cell_Type: Per
+Chromosome: 1
+Genomic_Window: 1:155104243-155314490
+BGEN_File: /outputs/extracted_genotypes/chr1/GBA_Per.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:42:23Z
+---
+Gene: MAPK9
+Cell_Type: End
+Chromosome: 5
+Genomic_Window: 5:179560143-179819099
+BGEN_File: /outputs/extracted_genotypes/chr5/MAPK9_End.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:31:15Z
+---
+Gene: COMT
+Cell_Type: Mic
+Chromosome: 22
+Genomic_Window: 22:19829130-20057498
+BGEN_File: /outputs/extracted_genotypes/chr22/COMT_Mic.bgen
+File_Size_Bytes: 238545911
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:07:07Z
+---
+Gene: IDO1
+Cell_Type: Per
+Chromosome: 8
+Genomic_Window: 8:39659794-39885963
+BGEN_File: /outputs/extracted_genotypes/chr8/IDO1_Per.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:50:47Z
+---
+Gene: GABBR1
+Cell_Type: VLMC
+Chromosome: 6
+Genomic_Window: 6:29423406-29701753
+BGEN_File: /outputs/extracted_genotypes/chr6/GABBR1_VLMC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:36:54Z
+---
+Gene: CACNA1D
+Cell_Type: Exc
+Chromosome: 3
+Genomic_Window: 3:53428683-53947760
+BGEN_File: /outputs/extracted_genotypes/chr3/CACNA1D_Exc.bgen
+File_Size_Bytes: 441659840
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:23:07Z
+---
+Gene: PARK7
+Cell_Type: Exc
+Chromosome: 1
+Genomic_Window: 1:7914351-8145565
+BGEN_File: /outputs/extracted_genotypes/chr1/PARK7_Exc.bgen
+File_Size_Bytes: 214116828
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:43:34Z
+---
+Gene: LINGO1
+Cell_Type: Per
+Chromosome: 15
+Genomic_Window: 15:77805369-78213242
+BGEN_File: /outputs/extracted_genotypes/chr15/LINGO1_Per.bgen
+File_Size_Bytes: 467668117
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:53:40Z
+---
+Gene: ASIC1
+Cell_Type: Inh
+Chromosome: 12
+Genomic_Window: 12:50351331-50577394
+BGEN_File: /outputs/extracted_genotypes/chr12/ASIC1_Inh.bgen
+File_Size_Bytes: 180044547
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:40:31Z
+---
+Gene: FYN
+Cell_Type: End
+Chromosome: 6
+Genomic_Window: 6:111881535-112294655
+BGEN_File: /outputs/extracted_genotypes/chr6/FYN_End.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:32:35Z
+---
+Gene: ADCYAP1R1
+Cell_Type: Ast
+Chromosome: 7
+Genomic_Window: 7:30992076-31251089
+BGEN_File: /outputs/extracted_genotypes/chr7/ADCYAP1R1_Ast.bgen
+File_Size_Bytes: 278065070
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:09:06Z
+---
+Gene: KDR
+Cell_Type: Inh
+Chromosome: 4
+Genomic_Window: 4:55844644-56091756
+BGEN_File: /outputs/extracted_genotypes/chr4/KDR_Inh.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:55:39Z
+---
+Gene: ACP2
+Cell_Type: Oli
+Chromosome: 11
+Genomic_Window: 11:47160853-47370457
+BGEN_File: /outputs/extracted_genotypes/chr11/ACP2_Oli.bgen
+File_Size_Bytes: 151769482
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:39:49Z
+---
+Gene: HMOX1
+Cell_Type: VLMC
+Chromosome: 22
+Genomic_Window: 22:35676354-35890207
+BGEN_File: /outputs/extracted_genotypes/chr22/HMOX1_VLMC.bgen
+File_Size_Bytes: 268224017
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:41:45Z
+---
+Gene: CCR3
+Cell_Type: VLMC
+Chromosome: 3
+Genomic_Window: 3:46105096-46408197
+BGEN_File: /outputs/extracted_genotypes/chr3/CCR3_VLMC.bgen
+File_Size_Bytes: 257411296
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:19:34Z
+---
+Gene: AKT1
+Cell_Type: Ast
+Chromosome: 14
+Genomic_Window: 14:105135686-105362088
+BGEN_File: /outputs/extracted_genotypes/chr14/AKT1_Ast.bgen
+File_Size_Bytes: 303951743
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:51:24Z
+---
+Gene: ESR2
+Cell_Type: Mic
+Chromosome: 14
+Genomic_Window: 14:64450950-64904830
+BGEN_File: /outputs/extracted_genotypes/chr14/ESR2_Mic.bgen
+File_Size_Bytes: 367940223
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:26:38Z
+---
+Gene: SLC6A3
+Cell_Type: Oli
+Chromosome: 5
+Genomic_Window: 5:1292909-1545545
+BGEN_File: /outputs/extracted_genotypes/chr5/SLC6A3_Oli.bgen
+File_Size_Bytes: 361706269
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:28:27Z
+---
+Gene: SQSTM1
+Cell_Type: bcell
+Chromosome: 5
+Genomic_Window: 5:179133388-179365078
+BGEN_File: /outputs/extracted_genotypes/chr5/SQSTM1_bcell.bgen
+File_Size_Bytes: 189382352
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:16:55Z
+---
+Gene: GABRA1
+Cell_Type: Oli
+Chromosome: 5
+Genomic_Window: 5:161174197-161426975
+BGEN_File: /outputs/extracted_genotypes/chr5/GABRA1_Oli.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:37:19Z
+---
+Gene: CLN3
+Cell_Type: OPC
+Chromosome: 16
+Genomic_Window: 16:28377983-28606896
+BGEN_File: /outputs/extracted_genotypes/chr16/CLN3_OPC.bgen
+File_Size_Bytes: 147443925
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:59:25Z
+---
+Gene: APOE
+Cell_Type: End
+Chromosome: 19
+Genomic_Window: 19:45309011-45512650
+BGEN_File: /outputs/extracted_genotypes/chr19/APOE_End.bgen
+File_Size_Bytes: 277031267
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T19:00:46Z
+---
+Gene: PPARG
+Cell_Type: Mic
+Chromosome: 3
+Genomic_Window: 3:12228867-12575855
+BGEN_File: /outputs/extracted_genotypes/chr3/PPARG_Mic.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:26:44Z
+---
+Gene: DRD3
+Cell_Type: Per
+Chromosome: 3
+Genomic_Window: 3:113747499-114018254
+BGEN_File: /outputs/extracted_genotypes/chr3/DRD3_Per.bgen
+File_Size_Bytes: 224829237
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:10:20Z
+---
+Gene: CNR2
+Cell_Type: End
+Chromosome: 1
+Genomic_Window: 1:24097016-24385549
+BGEN_File: /outputs/extracted_genotypes/chr1/CNR2_End.bgen
+File_Size_Bytes: 330649461
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:58:32Z
+---
+Gene: MAPK9
+Cell_Type: Oli
+Chromosome: 5
+Genomic_Window: 5:179560143-179819099
+BGEN_File: /outputs/extracted_genotypes/chr5/MAPK9_Oli.bgen
+File_Size_Bytes: 388240391
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:38:33Z
+---
+Gene: GABRA1
+Cell_Type: Inh
+Chromosome: 5
+Genomic_Window: 5:161174197-161426975
+BGEN_File: /outputs/extracted_genotypes/chr5/GABRA1_Inh.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:37:27Z
+---
+Gene: PPARG
+Cell_Type: Exc
+Chromosome: 3
+Genomic_Window: 3:12228867-12575855
+BGEN_File: /outputs/extracted_genotypes/chr3/PPARG_Exc.bgen
+File_Size_Bytes: 288052408
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:18:30Z
+---
+Gene: TNF
+Cell_Type: OPC
+Chromosome: 6
+Genomic_Window: 6:31443344-31646113
+BGEN_File: /outputs/extracted_genotypes/chr6/TNF_OPC.bgen
+File_Size_Bytes: 262730504
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T12:04:03Z
+---
+Gene: DRD1
+Cell_Type: Mic
+Chromosome: 5
+Genomic_Window: 5:174767042-174971211
+BGEN_File: /outputs/extracted_genotypes/chr5/DRD1_Mic.bgen
+File_Size_Bytes: 253811044
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:22:54Z
+---
+Gene: TNF
+Cell_Type: Inh
+Chromosome: 6
+Genomic_Window: 6:31443344-31646113
+BGEN_File: /outputs/extracted_genotypes/chr6/TNF_Inh.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:41:16Z
+---
+Gene: BTK
+Cell_Type: Inh
+Chromosome: X
+Genomic_Window: X:100504435-100741183
+BGEN_File: /outputs/extracted_genotypes/chrX/BTK_Inh.bgen
+File_Size_Bytes: 171447380
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:53:06Z
+---
+Gene: DRD4
+Cell_Type: End
+Chromosome: 11
+Genomic_Window: 11:537293-740706
+BGEN_File: /outputs/extracted_genotypes/chr11/DRD4_End.bgen
+File_Size_Bytes: 263703678
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:52:53Z
+---
+Gene: MAPK9
+Cell_Type: Exc
+Chromosome: 5
+Genomic_Window: 5:179560143-179819099
+BGEN_File: /outputs/extracted_genotypes/chr5/MAPK9_Exc.bgen
+File_Size_Bytes: 388240391
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:40:08Z
+---
+Gene: CDK5
+Cell_Type: Ast
+Chromosome: 7
+Genomic_Window: 7:150650899-150855617
+BGEN_File: /outputs/extracted_genotypes/chr7/CDK5_Ast.bgen
+File_Size_Bytes: 175561390
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:42:16Z
+---
+Gene: BCL2
+Cell_Type: VLMC
+Chromosome: 18
+Genomic_Window: 18:60690579-61087361
+BGEN_File: /outputs/extracted_genotypes/chr18/BCL2_VLMC.bgen
+File_Size_Bytes: 407899554
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:51:56Z
+---
+Gene: BTK
+Cell_Type: End
+Chromosome: X
+Genomic_Window: X:100504435-100741183
+BGEN_File: /outputs/extracted_genotypes/chrX/BTK_End.bgen
+File_Size_Bytes: 171447380
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:53:00Z
+---
+Gene: ASIC1
+Cell_Type: VLMC
+Chromosome: 12
+Genomic_Window: 12:50351331-50577394
+BGEN_File: /outputs/extracted_genotypes/chr12/ASIC1_VLMC.bgen
+File_Size_Bytes: 180044547
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:40:18Z
+---
+Gene: SNCA
+Cell_Type: OPC
+Chromosome: 4
+Genomic_Window: 4:90545250-90859466
+BGEN_File: /outputs/extracted_genotypes/chr4/SNCA_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:38:32Z
+---
+Gene: IL6
+Cell_Type: End
+Chromosome: 7
+Genomic_Window: 7:22665503-22871621
+BGEN_File: /outputs/extracted_genotypes/chr7/IL6_End.bgen
+File_Size_Bytes: 230844277
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:09Z
+---
+Gene: MTOR
+Cell_Type: Oli
+Chromosome: 1
+Genomic_Window: 1:11066592-11422564
+BGEN_File: /outputs/extracted_genotypes/chr1/MTOR_Oli.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:40:40Z
+---
+Gene: AKT1
+Cell_Type: VLMC
+Chromosome: 14
+Genomic_Window: 14:105135686-105362088
+BGEN_File: /outputs/extracted_genotypes/chr14/AKT1_VLMC.bgen
+File_Size_Bytes: 285710393
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:40:30Z
+---
+Gene: EGFR
+Cell_Type: OPC
+Chromosome: 7
+Genomic_Window: 7:54986714-55424313
+BGEN_File: /outputs/extracted_genotypes/chr7/EGFR_OPC.bgen
+File_Size_Bytes: 429700730
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:34:25Z
+---
+Gene: SQSTM1
+Cell_Type: OPC
+Chromosome: 5
+Genomic_Window: 5:179133388-179365078
+BGEN_File: /outputs/extracted_genotypes/chr5/SQSTM1_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:38:21Z
+---
+Gene: MAPK8
+Cell_Type: End
+Chromosome: 10
+Genomic_Window: 10:49414698-49747403
+BGEN_File: /outputs/extracted_genotypes/chr10/MAPK8_End.bgen
+File_Size_Bytes: 253619194
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:01:54Z
+---
+Gene: ADCYAP1R1
+Cell_Type: bmem
+Chromosome: 7
+Genomic_Window: 7:30992076-31251089
+BGEN_File: /outputs/extracted_genotypes/chr7/ADCYAP1R1_bmem.bgen
+File_Size_Bytes: 278065070
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:09:56Z
+---
+Gene: IL1B
+Cell_Type: bmem
+Chromosome: 2
+Genomic_Window: 2:113487328-113694480
+BGEN_File: /outputs/extracted_genotypes/chr2/IL1B_bmem.bgen
+File_Size_Bytes: 159416600
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:43:21Z
+---
+Gene: NFKB1
+Cell_Type: Exc
+Chromosome: 4
+Genomic_Window: 4:103322486-103638459
+BGEN_File: /outputs/extracted_genotypes/chr4/NFKB1_Exc.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:13:43Z
+---
+Gene: IDO1
+Cell_Type: bmem
+Chromosome: 8
+Genomic_Window: 8:39659794-39885963
+BGEN_File: /outputs/extracted_genotypes/chr8/IDO1_bmem.bgen
+File_Size_Bytes: 278579985
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T22:50:27Z
+---
+Gene: IDO1
+Cell_Type: bcell
+Chromosome: 8
+Genomic_Window: 8:39659794-39885963
+BGEN_File: /outputs/extracted_genotypes/chr8/IDO1_bcell.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:49:28Z
+---
+Gene: KIT
+Cell_Type: Mic
+Chromosome: 4
+Genomic_Window: 4:55424085-55706881
+BGEN_File: /outputs/extracted_genotypes/chr4/KIT_Mic.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:59:07Z
+---
+Gene: PARK7
+Cell_Type: End
+Chromosome: 1
+Genomic_Window: 1:7914351-8145565
+BGEN_File: /outputs/extracted_genotypes/chr1/PARK7_End.bgen
+File_Size_Bytes: 214116828
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:43:34Z
+---
+Gene: AGTR1
+Cell_Type: Mic
+Chromosome: 3
+Genomic_Window: 3:148315571-148560795
+BGEN_File: /outputs/extracted_genotypes/chr3/AGTR1_Mic.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:43:07Z
+---
+Gene: AR
+Cell_Type: Ast
+Chromosome: X
+Genomic_Window: X:66664465-67050461
+BGEN_File: /outputs/extracted_genotypes/chrX/AR_Ast.bgen
+File_Size_Bytes: 186162498
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:48:40Z
+---
+Gene: CNR2
+Cell_Type: bmem
+Chromosome: 1
+Genomic_Window: 1:24097016-24385549
+BGEN_File: /outputs/extracted_genotypes/chr1/CNR2_bmem.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:14:31Z
+---
+Gene: KDR
+Cell_Type: Ast
+Chromosome: 4
+Genomic_Window: 4:55844644-56091756
+BGEN_File: /outputs/extracted_genotypes/chr4/KDR_Ast.bgen
+File_Size_Bytes: 286676464
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:01:06Z
+---
+Gene: SNCA
+Cell_Type: Ast
+Chromosome: 4
+Genomic_Window: 4:90545250-90859466
+BGEN_File: /outputs/extracted_genotypes/chr4/SNCA_Ast.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:37:37Z
+---
+Gene: NOS1
+Cell_Type: Inh
+Chromosome: 12
+Genomic_Window: 12:117545947-117989975
+BGEN_File: /outputs/extracted_genotypes/chr12/NOS1_Inh.bgen
+File_Size_Bytes: 471460362
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-29T00:07:33Z
+---
+Gene: CACNA1D
+Cell_Type: bcell
+Chromosome: 3
+Genomic_Window: 3:53428683-53947760
+BGEN_File: /outputs/extracted_genotypes/chr3/CACNA1D_bcell.bgen
+File_Size_Bytes: 441659840
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:23:46Z
+---
+Gene: NR3C1
+Cell_Type: Oli
+Chromosome: 5
+Genomic_Window: 5:142557496-142915077
+BGEN_File: /outputs/extracted_genotypes/chr5/NR3C1_Oli.bgen
+File_Size_Bytes: 280533128
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:33:32Z
+---
+Gene: ALDH2
+Cell_Type: Inh
+Chromosome: 12
+Genomic_Window: 12:112104691-112347782
+BGEN_File: /outputs/extracted_genotypes/chr12/ALDH2_Inh.bgen
+File_Size_Bytes: 129632577
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:49:30Z
+---
+Gene: PINK1
+Cell_Type: OPC
+Chromosome: 1
+Genomic_Window: 1:20859948-21078004
+BGEN_File: /outputs/extracted_genotypes/chr1/PINK1_OPC.bgen
+File_Size_Bytes: 287147621
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:49:53Z
+---
+Gene: CNR1
+Cell_Type: Per
+Chromosome: 6
+Genomic_Window: 6:88749583-88976078
+BGEN_File: /outputs/extracted_genotypes/chr6/CNR1_Per.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T17:11:48Z
+---
+Gene: HTR1A
+Cell_Type: bmem
+Chromosome: 5
+Genomic_Window: 5:63156183-63358334
+BGEN_File: /outputs/extracted_genotypes/chr5/HTR1A_bmem.bgen
+File_Size_Bytes: 127108936
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:54:26Z
+---
+Gene: ACHE
+Cell_Type: OPC
+Chromosome: 7
+Genomic_Window: 7:100387615-100594594
+BGEN_File: /outputs/extracted_genotypes/chr7/ACHE_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T16:41:43Z
+---
+Gene: PARK7
+Cell_Type: OPC
+Chromosome: 1
+Genomic_Window: 1:7914351-8145565
+BGEN_File: /outputs/extracted_genotypes/chr1/PARK7_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:17:22Z
+---
+Gene: PPARA
+Cell_Type: Per
+Chromosome: 22
+Genomic_Window: 22:46446424-46739653
+BGEN_File: /outputs/extracted_genotypes/chr22/PPARA_Per.bgen
+File_Size_Bytes: 360109676
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-28T23:25:30Z
+---
+Gene: MTOR
+Cell_Type: OPC
+Chromosome: 1
+Genomic_Window: 1:11066592-11422564
+BGEN_File: /outputs/extracted_genotypes/chr1/MTOR_OPC.bgen
+File_Size_Bytes: 15609040
+Extraction_Status: SUCCESS
+Timestamp: 2025-10-27T18:41:04Z
+---

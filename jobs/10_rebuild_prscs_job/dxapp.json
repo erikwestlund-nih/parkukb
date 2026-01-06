@@ -1,0 +1,179 @@
+{
+  "name": "parkukb_v2_prscs",
+  "title": "ParkUKB v2: PRS-CS Scoring",
+  "summary": "Run PRS-CS (auto or grid) using harmonised weights, PLINK genotypes, and optional LD reference panels.",
+  "description": "Loads harmonised Job 06 weights and Job 05 PLINK shards, harmonises alleles, prepares LD reference inputs, and executes PRS-CS inside the shared container. Outputs posterior scores, betas, and convergence diagnostics.",
+  "version": "2.10",
+  "inputSpec": [
+    {
+      "name": "weight_file",
+      "label": "Harmonised Weight File",
+      "help": "Tab-delimited weights from Job 06 (columns: SNP, CHR, POS, A1, A2, BETA, SE, P)",
+      "class": "file",
+      "patterns": [
+        "*_weights.txt"
+      ],
+      "optional": false
+    },
+    {
+      "name": "bed_files",
+      "label": "PLINK BED Files",
+      "help": "One or more PLINK bed files covering the target combination",
+      "class": "array:file",
+      "patterns": [
+        "*.bed"
+      ],
+      "optional": false
+    },
+    {
+      "name": "bim_files",
+      "label": "PLINK BIM Files",
+      "help": "Matching PLINK bim files",
+      "class": "array:file",
+      "patterns": [
+        "*.bim"
+      ],
+      "optional": false
+    },
+    {
+      "name": "fam_file",
+      "label": "PLINK FAM File",
+      "help": "Target cohort sample information",
+      "class": "file",
+      "patterns": [
+        "*.fam"
+      ],
+      "optional": false
+    },
+    {
+      "name": "gene",
+      "label": "Gene Symbol",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "cell_type",
+      "label": "Cell Type",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "chromosomes",
+      "label": "Chromosomes",
+      "help": "Comma-separated chromosome labels represented in the genotype shards",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "ld_reference_files",
+      "label": "LD Reference Files",
+      "help": "Optional LD reference panels (PLINK or PRS-CS format)",
+      "class": "array:file",
+      "optional": true
+    },
+    {
+      "name": "ld_reference_dir",
+      "label": "LD Reference Directory",
+      "help": "Path to LD reference directory inside the container (override when files are pre-bundled).",
+      "class": "string",
+      "optional": true
+    },
+    {
+      "name": "phi_grid",
+      "label": "Phi Grid",
+      "help": "Comma-separated phi values for grid search (ignored in auto mode)",
+      "class": "string",
+      "optional": true,
+      "default": "1e-6,1e-4,1e-2"
+    },
+    {
+      "name": "use_auto",
+      "label": "Use PRS-CS-Auto",
+      "help": "Set true to run PRS-CS-auto instead of grid search",
+      "class": "boolean",
+      "optional": true,
+      "default": true
+    },
+    {
+      "name": "num_threads",
+      "label": "Thread Count",
+      "help": "CPU threads for computation",
+      "class": "int",
+      "optional": true,
+      "default": 8
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "score_table",
+      "label": "PRS-CS Scores",
+      "help": "Posterior scores per individual",
+      "class": "file",
+      "patterns": [
+        "*_prscs.scores.tsv"
+      ]
+    },
+    {
+      "name": "beta_file",
+      "label": "PRS-CS Betas",
+      "help": "Serialized posterior betas",
+      "class": "file",
+      "patterns": [
+        "*_prscs.betas.rds"
+      ],
+      "optional": true
+    },
+    {
+      "name": "diagnostics_file",
+      "label": "PRS-CS Diagnostics",
+      "help": "JSON with phi choices, convergence metrics, and QC stats",
+      "class": "file",
+      "patterns": [
+        "*_prscs.diagnostics.json"
+      ]
+    },
+    {
+      "name": "log_file",
+      "label": "Runtime Log",
+      "help": "Console log (Python output)",
+      "class": "file",
+      "patterns": [
+        "*_prscs.runtime.log"
+      ]
+    }
+  ],
+  "runSpec": {
+    "file": "src/run_prscs.sh",
+    "interpreter": "bash",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0"
+  },
+  "execDepends": [
+    {
+      "name": "docker"
+    }
+  ],
+  "access": {
+    "network": [
+      "*"
+    ],
+    "project": "CONTRIBUTE"
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem3_ssd1_v2_x32",
+          "spotPolicy": "never"
+        }
+      }
+    }
+  },
+  "developers": [
+    "org-spartanbiostatslab"
+  ],
+  "authorizedUsers": [
+    "PUBLIC"
+  ]
+}

@@ -1,0 +1,12 @@
+# Job 07: PRSice2 - Smoke Test Summary
+
+Date: 2025-10-30
+Test: APOE, AKT2, KEAP1 on chr19
+
+Files found:        4
+
+Status: Test outputs available
+
+## Output Structure
+
+chr19/

@@ -1,0 +1,469 @@
+---
+title: "Job 04: Genotype Extraction QC Summary"
+author: "Erik Westlund"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    code-fold: true
+    df-print: paged
+    embed-resources: true
+---
+
+# Overview
+
+This notebook summarizes Job 04: Genotype Extraction, documenting the extraction of SNP genotypes from UK Biobank BGEN files for all gene-cell combinations.
+
+**Job 04 Purpose**: Extract genotypes for SNPs within genomic windows around target genes from UK Biobank BGEN files. Uses bgenix-based extraction with coordinate validation and QC summaries.
+
+
+Note: This file is a WIP.
+
+## Overview
+
+- Total extracted BGEN files: 935
+- Location: /outputs/extracted_genotypes/
+- Status: Complete
+
+## Files
+
+- All gene-cell combinations successfully extracted
+- Files organized by chromosome: /outputs/extracted_genotypes/chr{N}/{gene}_{cell}.bgen
+- QC files available for each combination
+
+## Sample QC Files
+
+See all_qc_raw.txt for first 50 QC file contents (concatenated).
+
+Individual QC files available on DNAnexus at:
+/outputs/extracted_genotypes/chr{N}/{gene}_{cell}_qc.txt
+
+## Extraction Details
+
+Each combination includes:
+
+- Gene: Target gene symbol
+- Cell Type: eQTL cell type
+- Chromosome: Genomic chromosome
+- Genomic Window: Gene region ± buffer
+- BGEN File: Extracted genotype file
+- File Size: ~300 MB per file (typical)
+- Status: SUCCESS (all 935 files)
+<!-- 
+
+## Setup
+
+```{r setup, message=FALSE, warning=FALSE}
+library(framework)
+scaffold()
+
+# scaffold() auto-loads:
+#   - Packages: dplyr, tidyr, ggplot2, readr, knitr (from config.yml)
+#   - Functions: all .R files in functions/ directory
+```
+
+# Input Data
+
+## Gene-Cell Manifest
+
+The manifest from Job 03 defines genomic windows for extraction.
+
+```{r load-manifest}
+manifest_file <- "data/final/public/gene_cell_manifest_v1.0.csv"
+manifest <- read_csv(manifest_file, show_col_types = FALSE)
+
+cat(sprintf("Total Gene-Cell Combinations: %d\n", nrow(manifest)))
+cat(sprintf("Unique Genes: %d\n", n_distinct(manifest$gene)))
+cat(sprintf("Unique Cell Types: %d\n", n_distinct(manifest$cell_type)))
+```
+
+# Extraction Results
+
+## Aggregate Summary
+
+Aggregated extraction statistics from all completed jobs.
+
+```{r load-extraction-summary}
+summary_dir <- file.path("outputs", "summaries", "genotype_extraction")
+summary_txt <- file.path(summary_dir, "extraction_summary.txt")
+qc_path <- file.path(summary_dir, "all_qc_raw.txt")
+
+summary_info <- list(
+  date = NA_character_,
+  total = NA_real_,
+  location = NA_character_,
+  status = NA_character_
+)
+
+`%||%` <- function(x, y) {
+  if (is.null(x)) return(y)
+  if (length(x) == 0) return(y)
+  if (length(x) == 1 && is.na(x)) return(y)
+  x
+}
+
+if (file.exists(summary_txt)) {
+  summary_lines <- readLines(summary_txt, warn = FALSE)
+
+  date_match <- stringr::str_match(summary_lines, "^Date:\\s*(.*)$")[,2] |> stats::na.omit()
+  summary_info$date <- if (length(date_match) == 0) NA_character_ else date_match[1]
+
+  total_match <- stringr::str_match(summary_lines, "Total extracted BGEN files:\\s*(\\d+)")[,2] |> stats::na.omit()
+  summary_info$total <- if (length(total_match) == 0) NA_real_ else suppressWarnings(as.numeric(total_match[1]))
+
+  location_match <- stringr::str_match(summary_lines, "Location:\\s*(.*)$")[,2] |> stats::na.omit()
+  summary_info$location <- if (length(location_match) == 0) NA_character_ else stringr::str_trim(location_match[1])
+
+  status_match <- stringr::str_match(summary_lines, "Status:\\s*(.*)$")[,2] |> stats::na.omit()
+  summary_info$status <- if (length(status_match) == 0) NA_character_ else stringr::str_trim(status_match[1])
+}
+
+parse_qc_blocks <- function(path) {
+  raw <- readLines(path, warn = FALSE)
+  blocks <- stringr::str_split(stringr::str_trim(paste(raw, collapse = "\n")), "\n---\n")[[1]]
+
+  purrr::map_dfr(blocks, function(block) {
+    lines <- stringr::str_trim(unlist(strsplit(block, "\n", fixed = TRUE)))
+    lines <- lines[nchar(lines) > 0]
+    if (length(lines) == 0) return(NULL)
+
+    kv <- stringr::str_match(lines, "^([^:]+):\\s*(.*)$")
+    kv <- kv[!is.na(kv[,1]), , drop = FALSE]
+    if (nrow(kv) == 0) return(NULL)
+
+    tibble::tibble(key = kv[,2], value = kv[,3]) |>
+      tidyr::pivot_wider(names_from = key, values_from = value)
+  })
+}
+
+if (file.exists(qc_path)) {
+  qc_data <- parse_qc_blocks(qc_path)
+} else {
+  qc_data <- tibble::tibble()
+}
+
+if (nrow(qc_data) > 0) {
+  extraction_summary <- qc_data |>
+    transmute(
+      gene = Gene,
+      cell_type = Cell_Type,
+      chromosome = Chromosome,
+      genomic_window = Genomic_Window,
+      bgen_file = BGEN_File,
+      file_size_bytes = suppressWarnings(as.numeric(File_Size_Bytes)),
+      extraction_status = Extraction_Status,
+      timestamp = Timestamp
+    ) |>
+    mutate(
+      file_size_mb = file_size_bytes / (1024^2)
+    ) |>
+    left_join(
+      manifest |>
+        select(gene, cell_type, combination, window_kb),
+      by = c("gene", "cell_type")
+    )
+  placeholder_summary <- FALSE
+} else {
+  warning("No parsed QC records found; using manifest-derived placeholder data.")
+  extraction_summary <- manifest |>
+    transmute(
+      gene,
+      cell_type,
+      combination,
+      chromosome = as.character(chromosome),
+      genomic_window = sprintf("%s:%s-%s", chromosome, gene_start, gene_end),
+      window_kb,
+      bgen_file = NA_character_,
+      file_size_bytes = NA_real_,
+      file_size_mb = NA_real_,
+      extraction_status = "PENDING",
+      timestamp = NA_character_
+    )
+  placeholder_summary <- TRUE
+  summary_info$total <- nrow(extraction_summary)
+}
+
+cat(sprintf("Reported total extracted files: %s\n",
+            if (is.na(summary_info$total)) "NA" else scales::comma(summary_info$total)))
+cat(sprintf("QC Records Parsed: %d/%d (manifest combinations)\n",
+            nrow(extraction_summary), nrow(manifest)))
+cat(sprintf("Success Rate: %.1f%%\n",
+            100 * nrow(extraction_summary) / nrow(manifest)))
+
+if (placeholder_summary) {
+  cat("\nNote: Placeholder statistics shown (actual extraction summary not yet generated).\n")
+}
+```
+
+## Overall Statistics
+
+```{r overall-stats}
+summary_table <- tibble::tibble(
+  Metric = c(
+    "Reported sync date",
+    "Reported status",
+    "Reported output location",
+    "Gene-cell combinations (manifest)",
+    "Gene-cell combinations (QC records)",
+    "Unique chromosomes",
+    "Unique cell types",
+    "Mean file size (MB)",
+    "Median file size (MB)"
+  ),
+  Value = c(
+    summary_info$date %||% "NA",
+    summary_info$status %||% "NA",
+    summary_info$location %||% "NA",
+    scales::comma(nrow(manifest)),
+    scales::comma(nrow(extraction_summary)),
+    length(unique(extraction_summary$chromosome)) |> as.numeric() |> scales::comma(),
+    length(unique(extraction_summary$cell_type)) |> as.numeric() |> scales::comma(),
+    if (all(is.na(extraction_summary$file_size_mb))) "NA" else scales::number(mean(extraction_summary$file_size_mb, na.rm = TRUE), accuracy = 0.1),
+    if (all(is.na(extraction_summary$file_size_mb))) "NA" else scales::number(stats::median(extraction_summary$file_size_mb, na.rm = TRUE), accuracy = 0.1)
+  )
+)
+
+summary_table |>
+  kable(caption = "Overall Extraction Summary (based on QC export)")
+```
+
+# File Size Distribution
+
+## Histogram
+
+```{r snp-distribution, fig.width=10, fig.height=6}
+if (all(is.na(extraction_summary$file_size_mb))) {
+  ggplot() +
+    annotate("text", x = 0, y = 0, label = "File size information not available yet.", size = 5) +
+    theme_void()
+} else {
+  ggplot(extraction_summary, aes(x = file_size_mb)) +
+    geom_histogram(bins = 40, fill = "#3498DB", color = "white") +
+    geom_vline(xintercept = stats::median(extraction_summary$file_size_mb, na.rm = TRUE),
+               linetype = "dashed", color = "#E74C3C", linewidth = 1) +
+    labs(
+      title = "Distribution of Extracted BGEN File Sizes",
+      subtitle = sprintf("Median: %.1f MB (red dashed line)", stats::median(extraction_summary$file_size_mb, na.rm = TRUE)),
+      x = "File Size (MB)",
+      y = "Gene-Cell Combinations"
+    ) +
+    theme_minimal() +
+    theme(
+      plot.title = element_text(size = 14, face = "bold"),
+      plot.subtitle = element_text(size = 11, color = "gray40")
+    )
+}
+```
+
+## Summary Statistics
+
+```{r snp-quantiles}
+if (all(is.na(extraction_summary$file_size_mb))) {
+  tibble::tibble(
+    Statistic = c("Min", "Q1", "Median", "Mean", "Q3", "Max"),
+    `File Size (MB)` = "NA"
+  ) |>
+    kable(caption = "File Size Distribution (placeholder)")
+} else {
+  extraction_summary |>
+    summarize(
+      Min = min(file_size_mb, na.rm = TRUE),
+      Q1 = stats::quantile(file_size_mb, 0.25, na.rm = TRUE),
+      Median = stats::median(file_size_mb, na.rm = TRUE),
+      Mean = mean(file_size_mb, na.rm = TRUE),
+      Q3 = stats::quantile(file_size_mb, 0.75, na.rm = TRUE),
+      Max = max(file_size_mb, na.rm = TRUE)
+    ) |>
+    tidyr::pivot_longer(everything(), names_to = "Statistic", values_to = "File Size (MB)") |>
+    mutate(`File Size (MB)` = scales::number(`File Size (MB)`, accuracy = 0.1)) |>
+    kable(caption = "File Size Distribution (MB)")
+}
+```
+
+# By Chromosome
+
+## Summary Table
+
+```{r chr-summary}
+chr_summary <- extraction_summary |>
+  mutate(chr_numeric = suppressWarnings(as.numeric(gsub("[^0-9]", "", chromosome)))) |>
+  group_by(chromosome, chr_numeric) |>
+  summarize(
+    combinations = n(),
+    mean_window_kb = mean(window_kb, na.rm = TRUE),
+    mean_file_size_mb = mean(file_size_mb, na.rm = TRUE),
+    med_file_size_mb = stats::median(file_size_mb, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  arrange(chr_numeric)
+
+chr_summary |>
+  select(-chr_numeric) |>
+  mutate(
+    mean_window_kb = ifelse(is.na(mean_window_kb), NA_character_, scales::number(mean_window_kb, accuracy = 0.1)),
+    mean_file_size_mb = ifelse(is.na(mean_file_size_mb), NA_character_, scales::number(mean_file_size_mb, accuracy = 0.1)),
+    med_file_size_mb = ifelse(is.na(med_file_size_mb), NA_character_, scales::number(med_file_size_mb, accuracy = 0.1))
+  ) |>
+  kable(
+    caption = "Extraction Summary by Chromosome",
+    col.names = c("Chromosome", "Combinations", "Mean Window (KB)", "Mean File Size (MB)", "Median File Size (MB)")
+  )
+```
+
+## Visualization
+
+```{r chr-plot, fig.width=12, fig.height=6}
+if (all(is.na(extraction_summary$file_size_mb))) {
+  ggplot() +
+    annotate("text", x = 0, y = 0, label = "File size information not available yet.", size = 5) +
+    theme_void()
+} else {
+  chr_summary |>
+    ggplot(aes(x = reorder(chromosome, chr_numeric), y = mean_file_size_mb)) +
+    geom_col(fill = "#3498DB") +
+    geom_text(aes(label = combinations), vjust = -0.5, size = 3) +
+    labs(
+      title = "Mean Extracted File Size by Chromosome",
+      subtitle = "Numbers above bars show combinations per chromosome",
+      x = "Chromosome",
+      y = "Mean File Size (MB)"
+    ) +
+    theme_minimal() +
+    theme(
+      plot.title = element_text(size = 14, face = "bold"),
+      plot.subtitle = element_text(size = 11, color = "gray40"),
+      axis.text.x = element_text(angle = 0)
+    )
+}
+```
+
+# By Cell Type
+
+## Summary Table
+
+```{r cell-summary}
+cell_summary <- extraction_summary |>
+  group_by(cell_type) |>
+  summarize(
+    combinations = n(),
+    mean_window_kb = mean(window_kb, na.rm = TRUE),
+    mean_file_size_mb = mean(file_size_mb, na.rm = TRUE),
+    med_file_size_mb = stats::median(file_size_mb, na.rm = TRUE),
+    .groups = "drop"
+  ) |>
+  arrange(desc(combinations))
+
+cell_summary |>
+  mutate(
+    mean_window_kb = ifelse(is.na(mean_window_kb), NA_character_, scales::number(mean_window_kb, accuracy = 0.1)),
+    mean_file_size_mb = ifelse(is.na(mean_file_size_mb), NA_character_, scales::number(mean_file_size_mb, accuracy = 0.1)),
+    med_file_size_mb = ifelse(is.na(med_file_size_mb), NA_character_, scales::number(med_file_size_mb, accuracy = 0.1))
+  ) |>
+  kable(
+    caption = "Extraction Summary by Cell Type",
+    col.names = c("Cell Type", "Combinations", "Mean Window (KB)", "Mean File Size (MB)", "Median File Size (MB)")
+  )
+```
+
+## Visualization
+
+```{r cell-plot, fig.width=10, fig.height=8}
+if (all(is.na(extraction_summary$file_size_mb))) {
+  ggplot() +
+    annotate("text", x = 0, y = 0, label = "File size information not available yet.", size = 5) +
+    theme_void()
+} else {
+  cell_summary |>
+    ggplot(aes(x = reorder(cell_type, mean_file_size_mb), y = mean_file_size_mb)) +
+    geom_col(fill = "#27AE60") +
+    geom_text(aes(label = combinations), hjust = -0.2, size = 3) +
+    coord_flip() +
+    labs(
+      title = "Mean Extracted File Size by Cell Type",
+      subtitle = "Numbers show combinations per cell type",
+      x = "Cell Type",
+      y = "Mean File Size (MB)"
+    ) +
+    theme_minimal() +
+    theme(
+      plot.title = element_text(size = 14, face = "bold"),
+      plot.subtitle = element_text(size = 11, color = "gray40")
+    )
+}
+```
+
+# Quality Control
+
+## QC Flags
+
+Gene-cell combinations with missing file size information or non-success statuses.
+
+```{r sparse-regions}
+qc_flags <- extraction_summary |>
+  filter(is.na(file_size_bytes) | (!is.na(extraction_status) & extraction_status != "SUCCESS")) |>
+  arrange(extraction_status, gene, cell_type) |>
+  select(gene, cell_type, chromosome, extraction_status, file_size_mb)
+
+if (nrow(qc_flags) > 0) {
+  qc_flags |>
+    mutate(file_size_mb = ifelse(is.na(file_size_mb), "NA", scales::number(file_size_mb, accuracy = 0.1))) |>
+    kable(caption = "Gene-Cell Combinations Requiring Follow-up",
+          col.names = c("Gene", "Cell Type", "Chr", "Status", "File Size (MB)"))
+} else {
+  cat("All combinations report SUCCESS status with recorded file sizes.\n")
+}
+```
+
+## Largest Files (Top 20)
+
+```{r top-genes}
+if (all(is.na(extraction_summary$file_size_mb))) {
+  cat("File size information not available yet.\n")
+} else {
+  extraction_summary |>
+    arrange(desc(file_size_mb)) |>
+    transmute(
+      gene,
+      cell_type,
+      chromosome,
+      `File Size (MB)` = scales::number(file_size_mb, accuracy = 0.1)
+    ) |>
+    head(20) |>
+    kable(caption = "Top 20 Gene-Cell Combinations by BGEN File Size",
+          col.names = c("Gene", "Cell Type", "Chr", "File Size (MB)"))
+}
+```
+
+# Summary
+
+## Completion Status
+
+```{r completion-status}
+completion <- tibble(
+  Status = c("Completed", "Expected Total"),
+  Count = c(nrow(extraction_summary), nrow(manifest)),
+  Percentage = c(100 * nrow(extraction_summary) / nrow(manifest), 100)
+)
+
+completion |>
+  mutate(Percentage = sprintf("%.1f%%", Percentage)) |>
+  kable(caption = "Extraction Completion Status")
+```
+
+## Next Steps
+
+After genotype extraction validation:
+
+1. Job 05: Format SNPs for PRS calculation (create weight files)
+2. Jobs 06-09: Run PRS methods (PRSice2, LDpred2, Lassosum, PRS-CS)
+3. Job 10: Build validation suite
+4. Job 11: Cross-method QC and reporting
+
+---
+
+**Data Source**: UK Biobank genotype files (BGEN format)
+
+**Window Size**: Gene ± 100kb
+
+**Genome Build**: hg19 -->

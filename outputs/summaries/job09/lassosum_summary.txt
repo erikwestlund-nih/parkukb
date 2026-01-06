@@ -1,0 +1,203 @@
+# Job 09: Lassosum - Smoke Test Summary
+
+Date: 2025-10-30
+Test: APOE, AKT2, KEAP1 on chr19
+Status: SUCCESSFUL (Jobs completed)
+
+Files found:        4
+
+## Sample Diagnostics
+
+{
+  "gene": "APOE",
+  "cell_type": "Ast",
+  "chromosomes": "19",
+  "lambda_grid": [0.001, 0.01, 0.05, 0.1, 0.5, 1],
+  "s_grid": [0.2, 0.5, 0.8, 1],
+  "total_weight_snps": 339,
+  "matched_snps": 294,
+  "unmatched_snps": 45,
+  "flipped_alleles": 0,
+  "swapped_alleles": 0,
+  "effective_sample_override": {},
+  "grid_stats": [
+    {
+      "lambda": 0.001,
+      "s": 0.2,
+      "mean_score": -1.7912,
+      "sd_score": 1.4574,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.001,
+      "s": 0.5,
+      "mean_score": -1.4256,
+      "sd_score": 1.13,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.001,
+      "s": 0.8,
+      "mean_score": -1.1826,
+      "sd_score": 0.9237,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.001,
+      "s": 1,
+      "mean_score": -1.0617,
+      "sd_score": 0.8237,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 0.2,
+      "mean_score": -1.73,
+      "sd_score": 1.4199,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 0.5,
+      "mean_score": -1.3771,
+      "sd_score": 1.1005,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 0.8,
+      "mean_score": -1.1426,
+      "sd_score": 0.8994,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 1,
+      "mean_score": -1.0258,
+      "sd_score": 0.802,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 0.2,
+      "mean_score": -1.4625,
+      "sd_score": 1.2553,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 0.5,
+      "mean_score": -1.1655,
+      "sd_score": 0.971,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 0.8,
+      "mean_score": -0.9675,
+      "sd_score": 0.7927,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 1,
+      "mean_score": -0.8688,
+      "sd_score": 0.7064,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 0.2,
+      "mean_score": -1.1439,
+      "sd_score": 1.0549,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 0.5,
+      "mean_score": -0.9127,
+      "sd_score": 0.8134,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 0.8,
+      "mean_score": -0.7581,
+      "sd_score": 0.6627,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 1,
+      "mean_score": -0.681,
+      "sd_score": 0.5901,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 0.2,
+      "mean_score": -0.1481,
+      "sd_score": 0.2195,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 0.5,
+      "mean_score": -0.1155,
+      "sd_score": 0.166,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 0.8,
+      "mean_score": -0.0946,
+      "sd_score": 0.1336,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 1,
+      "mean_score": -0.0844,
+      "sd_score": 0.1183,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 0.2,
+      "mean_score": 0,
+      "sd_score": 0,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 0.5,
+      "mean_score": 0,
+      "sd_score": 0,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 0.8,
+      "mean_score": 0,
+      "sd_score": 0,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 1,
+      "mean_score": 0,
+      "sd_score": 0,
+      "matched_variants": 294
+    }
+  ],
+  "imputation": {
+    "total_missing_before": 1562627,
+    "total_missing_after": 0,
+    "variants_with_missing_before": 267,
+    "variants_with_missing_after": 0
+  },
+  "ld_reference_used": false,
+  "ld_reference_prefix": null,
+  "ld_reference_files": [],
+  "ld_reference_files_provided": 0
+}

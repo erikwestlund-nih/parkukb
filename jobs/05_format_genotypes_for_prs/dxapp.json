@@ -1,0 +1,153 @@
+{
+  "name": "parkukb_v2_format_genotypes",
+  "title": "Format Genotypes for PRS (parkukb v2)",
+  "summary": "Convert BGEN to PLINK format with QC filters",
+  "dxapi": "1.0.0",
+  "version": "1.0.0",
+  "inputSpec": [
+    {
+      "name": "bgen_file",
+      "label": "BGEN file from Job 04",
+      "class": "file",
+      "patterns": ["*.bgen"],
+      "optional": false,
+      "help": "Extracted BGEN file from Job 04 (e.g., APOE_Ast.bgen)"
+    },
+    {
+      "name": "gene",
+      "label": "Gene name",
+      "class": "string",
+      "optional": false,
+      "help": "Gene name (e.g., APOE)"
+    },
+    {
+      "name": "cell_type",
+      "label": "Cell type",
+      "class": "string",
+      "optional": false,
+      "help": "Cell type abbreviation (e.g., Ast)"
+    },
+    {
+      "name": "chromosome",
+      "label": "Chromosome",
+      "class": "string",
+      "optional": false,
+      "help": "Chromosome number (1-22, X, Y)"
+    },
+    {
+      "name": "maf_threshold",
+      "label": "MAF threshold",
+      "class": "float",
+      "optional": true,
+      "default": 0.01,
+      "help": "Minor allele frequency threshold (default: 0.01)"
+    },
+    {
+      "name": "hwe_threshold",
+      "label": "HWE p-value threshold",
+      "class": "float",
+      "optional": true,
+      "default": 1e-6,
+      "help": "Hardy-Weinberg equilibrium p-value threshold (default: 1e-6)"
+    },
+    {
+      "name": "geno_threshold",
+      "label": "Missingness threshold",
+      "class": "float",
+      "optional": true,
+      "default": 0.05,
+      "help": "Maximum missingness per variant (default: 0.05)"
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "bed_file",
+      "label": "PLINK .bed file",
+      "class": "file",
+      "patterns": ["*.bed"],
+      "help": "PLINK binary genotype file"
+    },
+    {
+      "name": "bim_file",
+      "label": "PLINK .bim file",
+      "class": "file",
+      "patterns": ["*.bim"],
+      "help": "PLINK variant information file"
+    },
+    {
+      "name": "fam_file",
+      "label": "PLINK .fam file",
+      "class": "file",
+      "patterns": ["*.fam"],
+      "help": "PLINK sample information file"
+    },
+    {
+      "name": "qc_summary",
+      "label": "QC summary",
+      "class": "file",
+      "patterns": ["*.txt"],
+      "help": "Quality control summary statistics"
+    },
+    {
+      "name": "freq_file",
+      "label": "Frequency file",
+      "class": "file",
+      "patterns": ["*.afreq"],
+      "help": "Allele frequency file for harmonization"
+    },
+    {
+      "name": "log_file",
+      "label": "Processing log",
+      "class": "file",
+      "patterns": ["*.log"],
+      "help": "plink2 processing log"
+    }
+  ],
+  "runSpec": {
+    "file": "src/format_genotypes.sh",
+    "interpreter": "bash",
+    "timeoutPolicy": {
+      "*": {
+        "hours": 2
+      }
+    },
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0",
+    "execDepends": [
+      {
+        "name": "docker"
+      }
+    ]
+  },
+  "access": {
+    "network": ["*"],
+    "allProjects": "VIEW"
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem1_ssd1_v2_x4",
+          "spotPolicy": "never"
+        }
+      }
+    }
+  },
+  "details": {
+    "upstreamProjects": [
+      {
+        "name": "parkukb v2",
+        "repoUrl": "https://github.com/jhbiostatcenter/parkukb",
+        "version": "2.0.0",
+        "author": "Erik Westlund",
+        "license": "MIT"
+      }
+    ],
+    "citations": [
+      "doi:10.1093/bioinformatics/bty191"
+    ]
+  },
+  "developers": ["org-jhbiostatcenter"],
+  "authorizedUsers": []
+}

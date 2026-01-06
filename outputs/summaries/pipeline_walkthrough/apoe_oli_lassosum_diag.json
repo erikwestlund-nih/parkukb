@@ -1,0 +1,193 @@
+{
+  "gene": "APOE",
+  "cell_type": "Oli",
+  "chromosomes": "19",
+  "lambda_grid": [0.001, 0.01, 0.05, 0.1, 0.5, 1],
+  "s_grid": [0.2, 0.5, 0.8, 1],
+  "total_weight_snps": 339,
+  "matched_snps": 294,
+  "unmatched_snps": 45,
+  "flipped_alleles": 0,
+  "swapped_alleles": 0,
+  "effective_sample_override": {},
+  "grid_stats": [
+    {
+      "lambda": 0.001,
+      "s": 0.2,
+      "mean_score": -0.3316,
+      "sd_score": 2.0216,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.001,
+      "s": 0.5,
+      "mean_score": -0.3101,
+      "sd_score": 1.5892,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.001,
+      "s": 0.8,
+      "mean_score": -0.2805,
+      "sd_score": 1.3098,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.001,
+      "s": 1,
+      "mean_score": -0.2617,
+      "sd_score": 1.1725,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 0.2,
+      "mean_score": -0.322,
+      "sd_score": 1.9759,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 0.5,
+      "mean_score": -0.3012,
+      "sd_score": 1.5532,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 0.8,
+      "mean_score": -0.2724,
+      "sd_score": 1.2801,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.01,
+      "s": 1,
+      "mean_score": -0.2542,
+      "sd_score": 1.146,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 0.2,
+      "mean_score": -0.2894,
+      "sd_score": 1.7742,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 0.5,
+      "mean_score": -0.2696,
+      "sd_score": 1.3944,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 0.8,
+      "mean_score": -0.2434,
+      "sd_score": 1.1492,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.05,
+      "s": 1,
+      "mean_score": -0.2269,
+      "sd_score": 1.0287,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 0.2,
+      "mean_score": -0.2477,
+      "sd_score": 1.5268,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 0.5,
+      "mean_score": -0.2305,
+      "sd_score": 1.1996,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 0.8,
+      "mean_score": -0.2079,
+      "sd_score": 0.9884,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.1,
+      "s": 1,
+      "mean_score": -0.1937,
+      "sd_score": 0.8847,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 0.2,
+      "mean_score": -0.0715,
+      "sd_score": 0.2006,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 0.5,
+      "mean_score": -0.0588,
+      "sd_score": 0.1567,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 0.8,
+      "mean_score": -0.0497,
+      "sd_score": 0.1286,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 0.5,
+      "s": 1,
+      "mean_score": -0.045,
+      "sd_score": 0.1149,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 0.2,
+      "mean_score": -2.1851e-18,
+      "sd_score": 6.3275e-18,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 0.5,
+      "mean_score": -1.473e-18,
+      "sd_score": 4.2655e-18,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 0.8,
+      "mean_score": -1.1109e-18,
+      "sd_score": 3.2171e-18,
+      "matched_variants": 294
+    },
+    {
+      "lambda": 1,
+      "s": 1,
+      "mean_score": -9.5452e-19,
+      "sd_score": 2.7641e-18,
+      "matched_variants": 294
+    }
+  ],
+  "imputation": {
+    "total_missing_before": 1562627,
+    "total_missing_after": 0,
+    "variants_with_missing_before": 267,
+    "variants_with_missing_after": 0
+  },
+  "ld_reference_used": false,
+  "ld_reference_prefix": null,
+  "ld_reference_files": [],
+  "ld_reference_files_provided": 0
+}

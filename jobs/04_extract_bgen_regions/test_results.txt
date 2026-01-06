@@ -1,0 +1,37 @@
+# Job 04 Test Results
+
+## Test Date: 2025-10-27
+
+### Single Gene Test (APOE_Ast)
+
+Job ID: job-J3zb6VjJzG91B1Z32J273ffY
+Status: SUCCESS
+Runtime: ~7 minutes
+Output: /outputs/extracted_genotypes/chr19/APOE_Ast.bgen (129M)
+Variants Extracted: 3,843
+Genomic Window: chr19:45411941-45512650
+
+### Command Used:
+
+dx run swiss-army-knife \
+  -iin="/Bulk/Imputation/UKB imputation from genotype/ukb22828_c19_b0_v3.bgen" \
+  -iin="/Bulk/Imputation/UKB imputation from genotype/ukb22828_c19_b0_v3.bgen.bgi" \
+  -icmd='bgenix -g ukb22828_c19_b0_v3.bgen -incl-range 19:45411941-45512650 > APOE_Ast.bgen && ls -lh APOE_Ast.bgen && echo "Extraction complete for APOE_Ast"' \
+  --destination="/outputs/extracted_genotypes/chr19/" \
+  --instance-type=mem1_ssd2_v2_x8 \
+  --name="test_job04_APOE_Ast" \
+  --yes
+
+### Validation:
+
+- BGEN file created successfully
+- Non-zero file size (129M)
+- Correct output location
+- bgenix extraction worked as expected
+- swiss-army-knife approach validated
+
+### Next Steps:
+
+- Run full chr19 test (33 combinations: APOE, AKT2, KEAP1 x 11 cell types)
+- Monitor success rate
+- Verify all outputs in expected location

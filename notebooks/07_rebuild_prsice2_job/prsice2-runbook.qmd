@@ -1,0 +1,39 @@
+---
+title: "Job 07 PRSice2 Runbook"
+author: "parkukb_v2"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: kable
+    css: ../styles.css
+execute:
+  echo: true
+---
+
+```{r setup}
+framework::scaffold()
+```
+
+
+## Smoke Test Results
+
+Test case: APOE / Ast / Chr19
+
+**SNP Processing:**
+
+- Variants in base file: 339
+- Ambiguous variants excluded: 45
+- Variants included: 294
+
+**Genotype Data:**
+
+- Samples: 487,409 (222,848 male, 264,086 female)
+- Variants matched: 294
+
+**Clumping:**
+
+- Variants after LD clumping: 15
+
+**Status:** Successful completion

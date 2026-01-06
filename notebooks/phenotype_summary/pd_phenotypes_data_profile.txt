@@ -1,0 +1,448 @@
+================================================================
+UKBB PARKINSON'S DISEASE PHENOTYPE DATA PROFILE
+================================================================
+
+Generated: 2025-10-28 20:59:38
+Processing Version: 2.0.0
+Input File: participant_data.csv
+Output Prefix: pd_phenotypes
+Source Dataset: project-Gy94B3jJzG9B3Kx56Q8y60Ff:record-GyJ848QJxkV9bbg0qq92JfXV
+
+================================================================
+1. DATASET DIMENSIONS
+================================================================
+
+Total Rows (Participants): 502,129
+Total Columns (Variables): 54
+Memory Size: 182.14 MB
+
+================================================================
+2. COLUMN INVENTORY AND DATA TYPES
+================================================================
+
+Column 1: eid
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 2: pd_ado_status
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 3: pd_ado_prevalent
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 4: pd_ado_incident
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 5: parkinsons_report_date
+  Type: Date
+  Non-Missing: 4,414 (0.9%)
+  Missing: 497,715
+
+Column 6: parkinsons_report_source
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 7: pd_all_cause_status
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 8: pd_all_cause_prevalent
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 9: pd_all_cause_incident
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 10: all_cause_parkinsons_report_date
+  Type: Date
+  Non-Missing: 4,869 (1.0%)
+  Missing: 497,260
+
+Column 11: all_cause_parkinsons_report_source
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 12: pd_self_report_status
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 13: pd_self_report_prevalent
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 14: pd_self_report_incident
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 15: self_reported_pd_date
+  Type: Date
+  Non-Missing: 4,571 (0.9%)
+  Missing: 497,558
+
+Column 16: pd_combined_status
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 17: pd_combined_prevalent
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 18: pd_combined_incident
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 19: age_at_pd_diagnosis_ado
+  Type: numeric
+  Non-Missing: 4,414 (0.9%)
+  Missing: 497,715
+
+Column 20: age_at_pd_diagnosis_self_report
+  Type: numeric
+  Non-Missing: 4,571 (0.9%)
+  Missing: 497,558
+
+Column 21: age_at_pd_diagnosis_combined
+  Type: numeric
+  Non-Missing: 4,571 (0.9%)
+  Missing: 497,558
+
+Column 22: sex
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 23: year_of_birth
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 24: month_of_birth
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 25: age_at_recruitment
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 26: age_first_assessment_date
+  Type: integer
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 27: ethnic_background
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 28: ethnic_background_detailed
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 29: first_assessment_date
+  Type: Date
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 30: date_lost_to_followup
+  Type: Date
+  Non-Missing: 1,297 (0.3%)
+  Missing: 500,832
+
+Column 31: lost_to_followup_reason
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 32: bmi
+  Type: numeric
+  Non-Missing: 499,026 (99.4%)
+  Missing: 3,103
+
+Column 33: smoking_status
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 34: alcohol_intake_frequency
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 35: coffee_intake
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 36: sleep_duration
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 37: worked_with_pesticides
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 38: handedness
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 39: daytime_dozing
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 40: townsend_deprivation_index
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 41: age_completed_education
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 42: father_illnesses
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 43: mother_illnesses
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 44: sibling_illnesses
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+Column 45: cholesterol
+  Type: numeric
+  Non-Missing: 469,244 (93.5%)
+  Missing: 32,885
+
+Column 46: hba1c
+  Type: numeric
+  Non-Missing: 466,162 (92.8%)
+  Missing: 35,967
+
+Column 47: hdl_cholesterol
+  Type: numeric
+  Non-Missing: 429,555 (85.5%)
+  Missing: 72,574
+
+Column 48: ldl_direct
+  Type: numeric
+  Non-Missing: 468,362 (93.3%)
+  Missing: 33,767
+
+Column 49: triglycerides
+  Type: numeric
+  Non-Missing: 468,869 (93.4%)
+  Missing: 33,260
+
+Column 50: urate
+  Type: numeric
+  Non-Missing: 468,680 (93.3%)
+  Missing: 33,449
+
+Column 51: vitamin_d
+  Type: numeric
+  Non-Missing: 448,020 (89.2%)
+  Missing: 54,109
+
+Column 52: testosterone
+  Type: numeric
+  Non-Missing: 424,884 (84.6%)
+  Missing: 77,245
+
+Column 53: shbg
+  Type: numeric
+  Non-Missing: 425,533 (84.7%)
+  Missing: 76,596
+
+Column 54: systolic_bp
+  Type: character
+  Non-Missing: 502,129 (100.0%)
+  Missing: 0
+
+================================================================
+3. PARKINSON'S DISEASE OUTCOME VARIABLES
+================================================================
+
+Primary Outcomes (ADO):
+  pd_ado_status: 4,414 cases, 497,715 controls
+  pd_ado_prevalent: 899 cases
+  pd_ado_incident: 3,515 cases
+
+Alternative Definitions:
+  pd_all_cause_status: 4,869 cases
+  pd_self_report_status: 4,571 cases
+  pd_combined_status: 4,571 cases
+
+Diagnosis Timing (ADO):
+  Mean age at PD diagnosis: 69.6 years (SD: 8.9)
+  Range: 25 - 85 years
+
+================================================================
+4. DEMOGRAPHIC CHARACTERISTICS
+================================================================
+
+Sex Distribution:
+  Male (sex=1): 228,973 (45.6%)
+  Female (sex=0): 273,156 (54.4%)
+  Missing: 0
+
+Age at Recruitment:
+  Mean: 56.5 years (SD: 8.1)
+  Median: 58.0 years
+  Range: 37 - 73 years
+  Missing: 0
+
+Body Mass Index (BMI):
+  Mean: 27.4 kg/m^2 (SD: 4.8)
+  Median: 26.7 kg/m^2
+  Range: 12.1 - 74.7 kg/m^2
+  Missing: 3,103 (0.6%)
+
+================================================================
+5. STRATIFIED ANALYSIS: PD BY DEMOGRAPHICS
+================================================================
+
+PD Cases by Sex:
+  Male PD cases: 2,752 (1.2% of males)
+  Female PD cases: 1,662 (0.6% of females)
+  Male:Female ratio among cases: 1.66:1
+
+Age at Recruitment by PD Status:
+  Controls: Mean 56.5 years (SD: 8.1)
+  PD Cases: Mean 62.6 years (SD: 5.6)
+  Difference: 6.1 years
+
+================================================================
+6. BIOMARKER COVARIATES
+================================================================
+
+cholesterol:
+  Mean: 5.69 (SD: 1.15)
+  Median: 5.65
+  Range: 0.60 - 15.46
+  Missing: 32,885 (6.5%)
+
+hba1c:
+  Mean: 36.13 (SD: 6.78)
+  Median: 35.20
+  Range: 15.00 - 515.20
+  Missing: 35,967 (7.2%)
+
+hdl_cholesterol:
+  Mean: 1.45 (SD: 0.38)
+  Median: 1.40
+  Range: 0.22 - 4.40
+  Missing: 72,574 (14.5%)
+
+triglycerides:
+  Mean: 1.75 (SD: 1.03)
+  Median: 1.48
+  Range: 0.23 - 11.28
+  Missing: 33,260 (6.6%)
+
+urate:
+  Mean: 309.22 (SD: 80.44)
+  Median: 303.00
+  Range: 89.10 - 1067.50
+  Missing: 33,449 (6.7%)
+
+vitamin_d:
+  Mean: 48.61 (SD: 21.11)
+  Median: 46.80
+  Range: 10.00 - 340.00
+  Missing: 54,109 (10.8%)
+
+systolic_bp:
+  Mean: 360215.03 (SD: 161934.90)
+  Median: 383500.00
+  Range: 10500.00 - 1208500.00
+  Missing: 57,733 (11.5%)
+
+================================================================
+7. DATA QUALITY ASSESSMENT
+================================================================
+
+Completeness by Variable Category:
+
+Core Demographics: 100.0% complete (average)
+  - eid: 100.0%
+  - sex: 100.0%
+  - age_at_recruitment: 100.0%
+
+PD Outcomes (ADO): 100.0% complete (average)
+  - pd_ado_status: 100.0%
+  - pd_ado_incident: 100.0%
+  - pd_ado_prevalent: 100.0%
+
+PD Outcomes (Combined): 100.0% complete (average)
+  - pd_combined_status: 100.0%
+  - pd_combined_incident: 100.0%
+  - pd_combined_prevalent: 100.0%
+
+Dates: 50.4% complete (average)
+  - first_assessment_date: 100.0%
+  - parkinsons_report_date: 0.9%
+
+================================================================
+8. OUTPUT FILES GENERATED
+================================================================
+
+1. pd_phenotypes.csv
+   Comprehensive phenotype dataset with all variables
+   Rows: 502,129 | Columns: 54
+
+2. pd_phenotypes_ado_plink.txt
+   PLINK format: FID, IID, PD (ADO prevalent cases - PRIMARY)
+   Cases: 4,414 | Controls: 497,715
+
+3. pd_phenotypes_ado_incident_plink.txt
+   PLINK format: FID, IID, PD (ADO incident cases only)
+   Incident cases: 3,515 | Non-cases: 498,614
+
+4. pd_phenotypes_covariates.txt
+   Covariates: FID, IID, AGE, SEX, BMI, ETHNIC, SMOKING
+
+5. pd_phenotypes_summary.txt
+   Tabular summary statistics
+
+6. pd_phenotypes_data_profile.txt
+   This comprehensive data profile document
+
+================================================================
+END OF DATA PROFILE
+================================================================
+
+This profile was automatically generated during phenotype extraction.
+Review this document to verify data quality before downstream analysis.
+

@@ -1,0 +1,49 @@
+---
+title: "Job 09 Lassosum Runbook"
+author: "parkukb_v2"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: kable
+    css: ../styles.css
+execute:
+  echo: true
+---
+
+```{r setup}
+framework::scaffold()
+```
+
+## Smoke Test Results
+
+Test case: APOE / Ast / Chr19
+
+**SNP Matching:**
+
+- Total weight SNPs: 339
+- Matched to genotypes: 294
+- Unmatched: 45
+- Flipped alleles: 0
+- Swapped alleles: 0
+
+**Lassosum Grid Search:**
+
+- Lambda values: 0.001, 0.01, 0.05, 0.1, 0.5, 1.0
+- S values: 0.2, 0.5, 0.8, 1.0
+- Total grid points: 24
+
+**Data Imputation:**
+
+- Missing entries before: 1,562,627
+- Variants with missing: 267
+- After imputation: 0 missing
+
+**Selected Model (lambda=0.5, s=1.0):**
+
+- Mean score: -0.0844
+- SD score: 0.1183
+- Matched variants: 294
+
+**Status:** Successful completion

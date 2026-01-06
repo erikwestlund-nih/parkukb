@@ -1,0 +1,37 @@
+# Job 08: LDpred2 - Smoke Test Summary
+
+Date: 2025-10-30
+Test: APOE, AKT2, KEAP1 on chr19
+Status: SUCCESSFUL (Jobs completed)
+
+Files found:        4
+
+## Sample Diagnostics
+
+{
+  "gene": "APOE",
+  "cell_type": "Ast",
+  "chromosomes": "19",
+  "total_weight_snps": 339,
+  "matched_snps": 294,
+  "unmatched_snps": 45,
+  "flipped_alleles": 0,
+  "swapped_alleles": 0,
+  "chains": [
+    {
+      "h2": 0.001,
+      "p": 0.4315,
+      "n_iter": 1500,
+      "last_h2": 0.001,
+      "last_p": 0.038,
+      "sd_h2": 0.0046,
+      "sd_p": 0.2567
+    }
+  ],
+  "ld_reference_prefix": null,
+  "ld_reference_files": [],
+  "n_threads": 8,
+  "grid_spec": "auto",
+  "ld_reference_used": false,
+  "ld_reference_files_provided": 0
+}

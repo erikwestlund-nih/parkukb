@@ -1,0 +1,35 @@
+---
+title: "Job 10 PRS-CS Runbook"
+author: "parkukb_v2"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: kable
+    css: ../styles.css
+execute:
+  echo: true
+---
+
+```{r setup}
+framework::scaffold()
+```
+
+## Single-Window Smoke Test Command
+
+```{bash}
+cat ./scripts/job-10/run_single_job.sh
+```
+
+## Expected Outputs
+
+```{r expected-outputs}
+tibble::tribble(
+  ~artifact, ~description,
+  "{gene}_{cell}_scores.tsv", "Participant scores from PRS-CS",
+  "{gene}_{cell}_posterior_betas.txt", "Posterior effect sizes produced by PRS-CS",
+  "{gene}_{cell}_diagnostics.json", "Phi/method metadata and chain diagnostics",
+  "{gene}_{cell}.log", "Runtime log from PRScs.py"
+)
+```

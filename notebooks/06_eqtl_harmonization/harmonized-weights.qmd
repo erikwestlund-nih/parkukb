@@ -1,0 +1,48 @@
+---
+title: "Harmonize Weights"
+author: "parkukb_v2"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: kable
+    css: ../styles.css
+execute:
+  echo: true
+---
+
+```{r setup}
+framework::scaffold()
+```
+
+# Job 06: eQTL Harmonization - Example Summary
+
+Test: APOE
+
+
+## Sample Output
+
+Gene: APOE
+Cell_Type: Ast
+Chromosome: 19
+
+QC Thresholds:
+
+- AF difference threshold: 0.2
+- Palindromic SNP threshold: 0.45
+
+SNP Counts:
+
+- Total eQTL SNPs: 3852
+- Matched UKBB SNPs: 340
+- Match rate: 8.8%
+- Successfully harmonized: 339
+- Final weight file SNPs: 339
+
+Harmonization Actions:
+
+- direct: 339
+- no_match: 1
+
+Processing Timestamp: 2025-10-29T19:32:24Z

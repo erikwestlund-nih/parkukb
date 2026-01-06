@@ -1,0 +1,659 @@
+---
+title: "Beginner's Guide: Understanding the PD-GERS Pipeline"
+author: "Erik Westlund"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    toc-depth: 4
+    code-fold: true
+    df-print: paged
+    embed-resources: true
+---
+
+# Introduction
+
+This guide explains the Parkinson's Disease Gene Expression Risk Score (PD-GERS) pipeline from first principles. No prior genetics knowledge is assumed.
+
+## What This Project Does
+
+We're trying to answer: **Do certain genes, when expressed differently in specific cell types, contribute to Parkinson's Disease risk?**
+
+To answer this, we:
+
+1. Identify genetic variants that affect gene expression (eQTLs)
+2. Calculate a "risk score" for each person based on these variants
+3. Test if people with higher scores are more likely to have Parkinson's
+
+---
+
+# Part 1: Genetics Fundamentals
+
+## DNA, Genes, and Variants
+
+### The Basics
+
+**DNA** is the instruction manual for building and running your body. It's a long molecule made of 4 "letters": A, T, C, G.
+
+**Genes** are sections of DNA that contain instructions for making proteins. Humans have ~20,000 genes.
+
+**The genome** is all your DNA - about 3 billion letters, organized into 23 pairs of chromosomes.
+
+### Genetic Variants (SNPs)
+
+Most of your DNA is identical to everyone else's. But at certain positions, people differ. These are **Single Nucleotide Polymorphisms (SNPs)** - pronounced "snips."
+
+```
+Person 1: ...AACTG...
+Person 2: ...AATTG...
+              ^
+              SNP position
+```
+
+At this SNP:
+
+- Some people have C (one **allele**)
+- Some people have T (the other **allele**)
+
+**Key insight**: You have two copies of each chromosome (one from each parent), so you have two alleles at each SNP position.
+
+### Genotypes
+
+Your **genotype** at a SNP is the combination of your two alleles:
+
+| Genotype | Meaning |
+|----------|---------|
+| CC | Homozygous for C (two copies) |
+| CT | Heterozygous (one of each) |
+| TT | Homozygous for T (two copies) |
+
+### Allele Frequency
+
+The **minor allele frequency (MAF)** is how common the less-frequent allele is in the population.
+
+- MAF = 0.30 means 30% of chromosomes carry the minor allele
+- MAF = 0.01 means only 1% carry it (rare variant)
+
+**Citation**: Frazer KA, et al. (2009). Human genetic variation and its contribution to complex traits. *Nature Reviews Genetics*, 10(4), 241-251. doi:10.1038/nrg2554
+
+---
+
+## Gene Expression
+
+### What is Gene Expression?
+
+Genes are "expressed" when the cell reads their instructions to make proteins. Not all genes are active in all cells - different cell types express different genes.
+
+```
+Gene ON  → mRNA produced → Protein made → Cell function
+Gene OFF → No mRNA       → No protein   → Different function
+```
+
+### eQTLs: Variants That Affect Expression
+
+An **expression Quantitative Trait Locus (eQTL)** is a genetic variant that affects how much a gene is expressed.
+
+```
+SNP genotype → Gene expression level
+   AA        →    Low expression
+   AG        →    Medium expression
+   GG        →    High expression
+```
+
+**Why this matters**: If a gene affects disease risk, and a variant affects that gene's expression, then the variant indirectly affects disease risk.
+
+**Citation**: GTEx Consortium (2020). The GTEx Consortium atlas of genetic regulatory effects across human tissues. *Science*, 369(6509), 1318-1330. doi:10.1126/science.aaz1776
+
+### Cell-Type Specificity
+
+Gene expression varies by cell type. A variant might affect APOE expression in brain cells but not in blood cells. This is why we analyze each gene in multiple cell types separately.
+
+**Citation**: Bryois J, et al. (2022). Cell-type-specific cis-eQTLs in eight human brain cell types identify novel risk genes for psychiatric and neurological disorders. *Nature Neuroscience*, 25(8), 1104-1112. doi:10.1038/s41593-022-01128-z
+
+---
+
+## Linkage Disequilibrium (LD)
+
+### The Problem of Correlation
+
+SNPs near each other on a chromosome tend to be inherited together. This correlation is called **linkage disequilibrium (LD)**.
+
+```
+Chromosome region:
+SNP1 -- SNP2 -- SNP3 -- SNP4
+  A  --   T  --   G  --   C     (common haplotype 1)
+  G  --   C  --   A  --   T     (common haplotype 2)
+```
+
+If you know someone has A at SNP1, you can predict they probably have T at SNP2 (high LD).
+
+### Why LD Matters
+
+1. **Redundant information**: Nearby SNPs tell you almost the same thing
+2. **Confounding**: A SNP might look associated with disease just because it's correlated with the true causal variant
+3. **PRS methods must account for LD** to avoid double-counting the same signal
+
+**Citation**: Slatkin M (2008). Linkage disequilibrium - understanding the evolutionary past and mapping the medical future. *Nature Reviews Genetics*, 9(6), 477-485. doi:10.1038/nrg2361
+
+---
+
+# Part 2: Polygenic Risk Scores (PRS)
+
+## What is a PRS?
+
+A **Polygenic Risk Score** summarizes the genetic contribution to a trait across many variants.
+
+### The Basic Formula
+
+$$PRS = \sum_{i=1}^{n} \beta_i \times G_i$$
+
+Where:
+
+- $\beta_i$ = effect size of SNP $i$ (how much it increases/decreases risk)
+- $G_i$ = genotype at SNP $i$ (coded as 0, 1, or 2 copies of effect allele)
+- $n$ = number of SNPs
+
+**Simple example**:
+
+| SNP | Effect ($\beta$) | Your genotype ($G$) | Contribution |
+|-----|------------------|---------------------|--------------|
+| rs123 | +0.05 | 2 | +0.10 |
+| rs456 | -0.03 | 1 | -0.03 |
+| rs789 | +0.02 | 0 | 0.00 |
+| **Total PRS** | | | **+0.07** |
+
+**Citation**: Choi SW, Mak TSH, O'Reilly PF (2020). Tutorial: a guide to performing polygenic risk score analyses. *Nature Protocols*, 15(9), 2759-2772. doi:10.1038/s41596-020-0353-1
+
+---
+
+## Where Do Effect Sizes Come From?
+
+Effect sizes ($\beta$) come from **Genome-Wide Association Studies (GWAS)** or, in our case, **eQTL studies**.
+
+### GWAS Overview
+
+A GWAS tests millions of SNPs for association with a trait:
+
+1. Collect DNA from thousands of people
+2. Measure trait (e.g., disease status, gene expression)
+3. For each SNP, test: "Do people with different genotypes have different trait values?"
+4. Output: effect size and p-value for each SNP
+
+**Citation**: Uffelmann E, et al. (2021). Genome-wide association studies. *Nature Reviews Methods Primers*, 1(1), 59. doi:10.1038/s43586-021-00056-9
+
+### eQTL Studies
+
+Same concept, but the "trait" is gene expression level:
+
+- **Input**: Genotypes + gene expression measurements
+- **Output**: Which SNPs affect which genes' expression, and by how much
+
+Our pipeline uses eQTL data from **PsychENCODE** (brain cells) and immune cell studies.
+
+**Citation**: Wang D, et al. (2018). Comprehensive functional genomic resource and integrative model for the human brain. *Science*, 362(6420), eaat8464. doi:10.1126/science.aat8464
+
+---
+
+## The Challenge: Handling LD
+
+The simple PRS formula assumes SNPs are independent. They're not (because of LD). This leads to problems:
+
+1. **Double-counting**: Correlated SNPs both get included, inflating their contribution
+2. **Noise**: Many SNPs with small p-values are just correlated with real signals
+3. **Overfitting**: Including too many correlated SNPs adds noise
+
+**Solution**: PRS methods that account for LD structure.
+
+---
+
+# Part 3: PRS Methods in This Pipeline
+
+We use three Bayesian methods that handle LD differently. Each has strengths and weaknesses.
+
+## Method 1: LDpred2
+
+### Core Idea
+
+LDpred2 uses a **Bayesian approach** that models the genetic architecture explicitly:
+
+- Assumes some proportion ($p$) of SNPs are truly causal
+- Assumes effect sizes follow a distribution based on heritability ($h^2$)
+- Uses LD information to "shrink" effect sizes appropriately
+
+### How It Works
+
+1. **Prior**: Assume most SNPs have zero effect, a few have effects from a normal distribution
+2. **LD Matrix**: Calculate correlations between nearby SNPs
+3. **Posterior**: Update effect size estimates using both the data AND the LD structure
+4. **Output**: Shrunk effect sizes that account for LD
+
+### Key Parameters
+
+| Parameter | Meaning |
+|-----------|---------|
+| $h^2$ | Heritability - total variance explained by genetics |
+| $p$ | Polygenicity - proportion of causal SNPs |
+| sparse | Whether to set small effects exactly to zero |
+
+### LDpred2-auto
+
+The "auto" version learns $h^2$ and $p$ from the data automatically using MCMC (Markov Chain Monte Carlo) sampling.
+
+**Citation**: Prive F, et al. (2021). LDpred2: better, faster, stronger. *Bioinformatics*, 36(22-23), 5424-5431. doi:10.1093/bioinformatics/btaa1029
+
+---
+
+## Method 2: Lassosum
+
+### Core Idea
+
+Lassosum uses **penalized regression** (like LASSO in machine learning) to select which SNPs to include.
+
+### How It Works
+
+Instead of including all SNPs, lassosum solves an optimization problem:
+
+$$\text{minimize: } ||y - X\beta||^2 + \lambda||\beta||_1$$
+
+Where:
+
+- First term: How well the model fits the data
+- Second term: Penalty on effect sizes (encourages sparsity)
+- $\lambda$: Controls the trade-off (higher = fewer SNPs included)
+
+### Key Parameters
+
+| Parameter | Meaning |
+|-----------|---------|
+| $\lambda$ | Penalty strength (0.001 to 1) |
+| $s$ | LD shrinkage parameter (0.2 to 1) |
+
+### Grid Search
+
+Lassosum tests many combinations of $\lambda$ and $s$, producing multiple PRS columns. You then select the best combination using validation data.
+
+**Citation**: Mak TSH, et al. (2017). Polygenic scores via penalized regression on summary statistics. *Genetic Epidemiology*, 41(6), 469-480. doi:10.1002/gepi.22050
+
+---
+
+## Method 3: PRS-CS
+
+### Core Idea
+
+PRS-CS places a **continuous shrinkage prior** on effect sizes. Unlike LDpred2 (which assumes SNPs are either causal or not), PRS-CS allows a continuous range of effect sizes.
+
+### How It Works
+
+Uses a global-local shrinkage prior:
+
+- **Global shrinkage ($\phi$)**: Overall amount of shrinkage applied to all SNPs
+- **Local shrinkage**: Each SNP can escape global shrinkage if the data support it
+
+### PRS-CS-auto
+
+Automatically learns the global shrinkage parameter from the data.
+
+### Key Limitation
+
+PRS-CS requires SNPs to be in the **HapMap3** reference panel (~1.2 million common SNPs). This means:
+
+- Many gene-region SNPs are excluded
+- Fewer SNPs used compared to LDpred2/Lassosum
+- May miss gene-specific signals
+
+**Citation**: Ge T, et al. (2019). Polygenic prediction via Bayesian regression and continuous shrinkage priors. *Nature Communications*, 10(1), 1776. doi:10.1038/s41467-019-09718-5
+
+---
+
+## Method Comparison
+
+| Aspect | LDpred2 | Lassosum | PRS-CS |
+|--------|---------|----------|--------|
+| Approach | Bayesian mixture | Penalized regression | Continuous shrinkage |
+| LD handling | Correlation matrix | Reference panel | Reference panel |
+| SNP selection | Posterior probabilities | LASSO penalty | Shrinkage prior |
+| Parameters | h2, p (auto-learned) | lambda, s (grid search) | phi (auto-learned) |
+| SNPs used | All matched | All matched | HapMap3 only |
+| Output columns | 1 (auto) | Many (grid) | 1 (auto) |
+
+---
+
+# Part 4: Quality Control Concepts
+
+## Why QC Matters
+
+Garbage in = garbage out. QC filters remove problematic data before analysis.
+
+## MAF Filter (> 0.01)
+
+**Minor Allele Frequency** threshold removes rare variants.
+
+**Why**:
+
+- Rare variants have low statistical power (few carriers)
+- More prone to genotyping errors
+- PRS methods assume common variant effects
+
+**Example**: MAF = 0.01 means at least 1% of people carry the minor allele. In UK Biobank (500K people), that's 5,000+ carriers.
+
+## Genotype Call Rate (> 0.95)
+
+Proportion of samples with successful genotype calls at a SNP.
+
+**Why filter**:
+
+- Low call rate = hard to genotype accurately
+- Often indicates technical problems
+- Missing data biases results
+
+**Threshold**: 95% of samples must have a call.
+
+## Hardy-Weinberg Equilibrium (p > 1e-6)
+
+Tests if genotype frequencies match expected proportions.
+
+### HWE Principle
+
+For alleles with frequencies $p$ and $q$:
+
+| Genotype | Expected Frequency |
+|----------|-------------------|
+| AA | $p^2$ |
+| Aa | $2pq$ |
+| aa | $q^2$ |
+
+### Why Violations Occur
+
+- **Genotyping errors** (most common in QC context)
+- Population structure
+- Selection pressure
+- Inbreeding
+
+**Threshold**: We use p > 1e-6 (very lenient) to catch only severe technical problems.
+
+**Citation**: Wigginton JE, Cutler DJ, Abecasis GR (2005). A note on exact tests of Hardy-Weinberg equilibrium. *American Journal of Human Genetics*, 76(5), 887-893. doi:10.1086/429864
+
+## Imputation Quality (INFO > 0.3)
+
+UK Biobank directly genotyped ~800K SNPs, then **imputed** ~96 million more by comparing to reference panels.
+
+**INFO score** (0 to 1) measures confidence:
+
+- 1.0 = Perfect (as good as direct genotyping)
+- 0.8+ = High quality
+- 0.3-0.8 = Moderate
+- < 0.3 = Low quality (essentially guessing)
+
+**Threshold**: INFO > 0.3 is the standard minimum.
+
+**Citation**: Marchini J, Howie B (2010). Genotype imputation for genome-wide association studies. *Nature Reviews Genetics*, 11(7), 499-511. doi:10.1038/nrg2796
+
+---
+
+# Part 5: Statistical Concepts
+
+## Genetic Principal Components (PCs)
+
+### The Problem: Population Stratification
+
+Different populations have different:
+
+- Allele frequencies
+- Disease rates (for various reasons)
+
+This can create spurious associations:
+
+```
+Population A: Higher frequency of allele X, higher disease rate
+Population B: Lower frequency of allele X, lower disease rate
+
+Naive analysis: "Allele X causes disease!"
+Reality: Population A just has both, for unrelated reasons
+```
+
+### The Solution: PCA
+
+**Principal Component Analysis** on genetic data creates variables that capture population structure.
+
+- PC1 often separates major ancestries
+- PC2-4 capture finer structure
+- Including PCs as covariates removes confounding
+
+### In Practice
+
+```r
+PD_risk ~ PRS + age + sex + PC1 + PC2 + PC3 + PC4
+```
+
+This asks: "After accounting for ancestry, age, and sex, does PRS predict PD?"
+
+**Citation**: Price AL, et al. (2006). Principal components analysis corrects for stratification in genome-wide association studies. *Nature Genetics*, 38(8), 904-909. doi:10.1038/ng1847
+
+---
+
+## Effective Sample Size
+
+For case-control studies, the raw sample size doesn't tell the whole story. What matters is the **effective sample size**:
+
+$$N_{eff} = \frac{4 \times N_{cases} \times N_{controls}}{N_{cases} + N_{controls}}$$
+
+**Why**:
+
+- Balanced studies (50/50 cases/controls) are most powerful
+- Highly imbalanced studies lose power
+- $N_{eff}$ captures this
+
+**Example**:
+
+| Design | Cases | Controls | $N_{eff}$ |
+|--------|-------|----------|-----------|
+| Balanced | 500 | 500 | 1000 |
+| Imbalanced | 100 | 900 | 360 |
+| Very imbalanced | 50 | 950 | 190 |
+
+Our eQTL data has $N_{eff} \approx 424$ from PsychENCODE.
+
+---
+
+## Heritability ($h^2$)
+
+**Heritability** is the proportion of trait variation explained by genetics.
+
+- $h^2 = 0$ : Genetics explains nothing
+- $h^2 = 1$ : Genetics explains everything
+- $h^2 = 0.5$ : Genetics explains half the variation
+
+### SNP Heritability
+
+"SNP heritability" ($h^2_{SNP}$) is the portion explained by common SNPs we can measure. It's always less than total heritability because:
+
+- Rare variants aren't captured
+- Some genetic effects aren't additive
+- Measurement isn't perfect
+
+**For gene-region PRS**: We expect very low $h^2$ (0.001-0.01) because we're looking at just one gene, not the whole genome.
+
+**Citation**: Yang J, et al. (2017). Concepts, estimation and interpretation of SNP-based heritability. *Nature Genetics*, 49(9), 1304-1310. doi:10.1038/ng.3941
+
+---
+
+# Part 6: The Pipeline Steps
+
+## Overview
+
+```
+Job 02: Extract phenotypes (PD status, covariates)
+    |
+Job 03: Create gene-cell manifest (which genes, which cells)
+    |
+Job 04: Extract genotypes (BGEN regions around each gene)
+    |
+Job 05: Format genotypes (convert to PLINK, apply QC)
+    |
+Job 06: Harmonize weights (align eQTL effects to genotypes)
+    |
+    +------------------+------------------+
+    |                  |                  |
+Job 08: LDpred2    Job 09: Lassosum   Job 10: PRS-CS
+    |                  |                  |
+    +------------------+------------------+
+    |
+Association testing (PRS vs PD status)
+```
+
+## Job 02: Phenotype Extraction
+
+**Input**: UK Biobank phenotype database
+
+**Output**:
+
+- PD case/control status
+- Covariates (age, sex, genetic PCs)
+
+**Key fields**:
+
+- ICD-10 codes for PD diagnosis
+- Age at recruitment
+- Sex
+- First 4 genetic principal components
+
+## Job 04: Genotype Extraction
+
+**Input**:
+
+- UK Biobank imputed genotypes (BGEN format)
+- Gene coordinates + 100kb flanking window
+
+**Output**: BGEN files for each gene region
+
+**Example**: For APOE on chr19:
+
+- Gene: 44,905,791 - 44,909,393
+- Window: 44,805,791 - 45,009,393 (100kb each side)
+- Extract all SNPs in this window
+
+## Job 05: Genotype Formatting
+
+**Input**: BGEN files from Job 04
+
+**Process**:
+
+1. Convert BGEN to PLINK binary format
+2. Apply QC filters (MAF, call rate, HWE, INFO)
+3. Calculate allele frequencies
+
+**Output**:
+
+- `.bed/.bim/.fam` files (PLINK format)
+- QC summary statistics
+
+## Job 06: Weight Harmonization
+
+**Input**:
+
+- eQTL summary statistics (effect sizes)
+- BIM file from Job 05 (genotype SNP list)
+
+**Process**:
+
+1. Match SNPs by position (chromosome:base pair)
+2. Align alleles (ensure effect allele matches)
+3. Handle strand flips (A/T ↔ T/A, C/G ↔ G/C)
+4. Remove ambiguous palindromic SNPs
+5. Output harmonized weight file
+
+**Output**:
+
+- Harmonized weights with matching alleles
+- QC summary (match rate, flips, drops)
+
+## Jobs 08-10: PRS Calculation
+
+Each method:
+
+1. Loads genotypes and harmonized weights
+2. Imputes any missing genotypes
+3. Applies method-specific LD adjustment
+4. Computes PRS for each sample
+5. Outputs scores and diagnostics
+
+---
+
+# Part 7: Interpreting Results
+
+## What the Scores Mean
+
+Each person gets a PRS value. Higher scores mean their genetics predict higher gene expression for that gene in that cell type.
+
+**Important**: The score itself isn't meaningful in absolute terms. What matters is:
+
+- Relative ranking (who has higher/lower scores)
+- Association with disease (do higher scores predict PD?)
+
+## Cross-Method Comparison
+
+If all three methods agree (high correlation), we're confident in the signal.
+
+If they disagree, possible reasons:
+
+- Different SNP sets (especially PRS-CS)
+- Different LD handling
+- Noise in small sample sizes
+
+## Association Testing
+
+The final step (not in this pipeline) tests:
+
+$$\text{logit}(PD) = \beta_0 + \beta_{PRS} \times PRS + \beta_{age} \times age + \beta_{sex} \times sex + \sum \beta_{PC} \times PC$$
+
+A significant $\beta_{PRS}$ means the gene-cell PRS is associated with PD risk.
+
+---
+
+# Key References
+
+## Methods Papers
+
+1. **LDpred2**: Prive F, et al. (2021). LDpred2: better, faster, stronger. *Bioinformatics*, 36(22-23), 5424-5431.
+
+2. **Lassosum**: Mak TSH, et al. (2017). Polygenic scores via penalized regression on summary statistics. *Genetic Epidemiology*, 41(6), 469-480.
+
+3. **PRS-CS**: Ge T, et al. (2019). Polygenic prediction via Bayesian regression and continuous shrinkage priors. *Nature Communications*, 10(1), 1776.
+
+## Tutorial/Review Papers
+
+4. **PRS Tutorial**: Choi SW, Mak TSH, O'Reilly PF (2020). Tutorial: a guide to performing polygenic risk score analyses. *Nature Protocols*, 15(9), 2759-2772.
+
+5. **GWAS Primer**: Uffelmann E, et al. (2021). Genome-wide association studies. *Nature Reviews Methods Primers*, 1(1), 59.
+
+## Data Sources
+
+6. **UK Biobank**: Sudlow C, et al. (2015). UK Biobank: an open access resource for identifying the causes of a wide range of complex diseases of middle and old age. *PLoS Medicine*, 12(3), e1001779.
+
+7. **PsychENCODE**: Wang D, et al. (2018). Comprehensive functional genomic resource and integrative model for the human brain. *Science*, 362(6420), eaat8464.
+
+---
+
+# Glossary
+
+| Term | Definition |
+|------|------------|
+| **Allele** | One version of a genetic variant |
+| **eQTL** | Variant that affects gene expression |
+| **Genotype** | Your combination of alleles at a position |
+| **GWAS** | Genome-wide association study |
+| **Heritability** | Proportion of trait variance due to genetics |
+| **HWE** | Hardy-Weinberg Equilibrium |
+| **INFO** | Imputation quality score |
+| **LD** | Linkage disequilibrium (SNP correlation) |
+| **MAF** | Minor allele frequency |
+| **PRS** | Polygenic risk score |
+| **SNP** | Single nucleotide polymorphism |
+
+---
+
+# Session Info
+
+```{r session-info}
+sessionInfo()
+```

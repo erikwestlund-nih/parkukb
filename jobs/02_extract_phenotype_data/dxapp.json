@@ -1,0 +1,125 @@
+{
+  "name": "parkukb_v2_extract_phenotypes",
+  "title": "ParkUKB Phenotype Extraction (v2)",
+  "summary": "Extract and process Parkinson's Disease phenotype data from UK Biobank for GERS pipeline",
+  "dxapi": "1.0.0",
+  "version": "2.1.4",
+  "inputSpec": [
+    {
+      "name": "dataset_id",
+      "label": "UK Biobank Dataset ID",
+      "class": "string",
+      "optional": false,
+      "help": "UK Biobank dataset or cohort ID to extract from (e.g., project-xxx:dataset-yyy)"
+    },
+    {
+      "name": "output_prefix",
+      "label": "Output file prefix",
+      "class": "string",
+      "optional": true,
+      "default": "pd_phenotypes",
+      "help": "Prefix for output phenotype files"
+    },
+        {
+      "name": "field_list_file",
+      "label": "Custom field list (optional)",
+      "class": "file",
+      "optional": true,
+      "patterns": ["*.txt", "*.csv"],
+      "help": "Optional file with custom UK Biobank field IDs to extract"
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "comprehensive_phenotypes",
+      "label": "Comprehensive phenotype data (CSV)",
+      "class": "file",
+      "patterns": ["*.csv"],
+      "help": "Main source file with all phenotypes, outcomes, and covariates"
+    },
+    {
+      "name": "plink_phenotype",
+      "label": "PLINK format phenotype file",
+      "class": "file",
+      "patterns": ["*.txt"],
+      "help": "PLINK-formatted file (FID, IID, PD) for PRS analyses"
+    },
+    {
+      "name": "plink_phenotype_incident",
+      "label": "PLINK format incident cases",
+      "class": "file",
+      "patterns": ["*.txt"],
+      "help": "PLINK format with only incident PD cases (diagnosed post-enrollment)"
+    },
+    {
+      "name": "covariates_file",
+      "label": "Covariates for adjusted analyses",
+      "class": "file",
+      "patterns": ["*.txt"],
+      "help": "Tab-separated file with age, sex, BMI, smoking, ethnicity"
+    },
+    {
+      "name": "summary_statistics",
+      "label": "Extraction summary and QC metrics",
+      "class": "file",
+      "patterns": ["*.txt", "*.json"],
+      "help": "Summary of case counts, demographics, and data quality metrics"
+    },
+    {
+      "name": "data_profile",
+      "label": "Comprehensive data profile document",
+      "class": "file",
+      "patterns": ["*.txt"],
+      "help": "Detailed data profile with column inventory, distributions, quality assessment, and stratified statistics"
+    },
+    {
+      "name": "field_manifest",
+      "label": "Extracted field manifest",
+      "class": "file",
+      "patterns": ["*.csv"],
+      "help": "List of UK Biobank fields extracted with descriptions"
+    }
+  ],
+  "runSpec": {
+    "timeoutPolicy": {
+      "*": {
+        "hours": 3
+      }
+    },
+    "interpreter": "bash",
+    "file": "src/extract_phenotypes.sh",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0",
+    "execDepends": [
+      {"name": "r-base"},
+      {"name": "r-cran-data.table"},
+      {"name": "r-cran-dplyr"},
+      {"name": "r-cran-tidyr"},
+      {"name": "r-cran-readr"},
+      {"name": "r-cran-lubridate"},
+      {"name": "r-cran-stringr"},
+      {"name": "r-cran-optparse"},
+      {"name": "r-cran-jsonlite"},
+      {"name": "jq"}
+    ]
+  },
+  "access": {
+    "network": ["*"],
+    "developer": true
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem1_ssd1_v2_x16"
+        }
+      }
+    }
+  },
+  "details": {
+    "upstreamProjects": [],
+    "upstreamVersion": 0,
+    "whatsNew": "Version 2.1.3 - Bug fix: Fixed manifest generation grep pattern and updated expected PLINK filenames. Version 2.1.2 - Fixed age_at_pd_diagnosis reference. Version 2.1.1 - Fixed pd_all_cause references. Version 2.1.0 - MAJOR UPDATE: Separated outcome definitions into ADO (primary), all-cause, self-report, and combined."
+  }
+}

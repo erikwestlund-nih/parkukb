@@ -1,0 +1,173 @@
+{
+  "name": "parkukb_v2_ldpred2",
+  "title": "ParkUKB v2: LDpred2 Scoring",
+  "summary": "Run LDpred2 Bayesian shrinkage using harmonised weights, PLINK genotypes, and optional LD references.",
+  "description": "Consumes harmonised Job 06 weights and Job 05 PLINK shards, harmonises alleles via bigsnpr::snp_match, optionally loads external LD references, imputes missing dosages, and runs LDpred2-auto with configurable hyperparameters. Outputs posterior scores, diagnostics, and provenance logs.",
+  "version": "2.3",
+  "inputSpec": [
+    {
+      "name": "weight_file",
+      "label": "Harmonised Weight File",
+      "help": "Tab-delimited weights from Job 06 (columns: SNP, CHR, POS, A1, A2, BETA, SE, P)",
+      "class": "file",
+      "patterns": [
+        "*_weights.txt"
+      ],
+      "optional": false
+    },
+    {
+      "name": "bed_files",
+      "label": "PLINK BED Files",
+      "help": "One or more PLINK bed files covering the requested gene/cell combination (Job 05 outputs)",
+      "class": "array:file",
+      "patterns": [
+        "*.bed"
+      ],
+      "optional": false
+    },
+    {
+      "name": "bim_files",
+      "label": "PLINK BIM Files",
+      "help": "Matching PLINK bim files for the supplied bed files",
+      "class": "array:file",
+      "patterns": [
+        "*.bim"
+      ],
+      "optional": false
+    },
+    {
+      "name": "fam_file",
+      "label": "PLINK FAM File",
+      "help": "Sample information for the target cohort",
+      "class": "file",
+      "patterns": [
+        "*.fam"
+      ],
+      "optional": false
+    },
+    {
+      "name": "gene",
+      "label": "Gene Symbol",
+      "help": "Gene symbol (e.g., APOE)",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "cell_type",
+      "label": "Cell Type",
+      "help": "Cell type label (e.g., Ast, Mon, bcell)",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "chromosomes",
+      "label": "Chromosomes",
+      "help": "Comma-separated chromosome labels present in the genotype shards",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "ld_reference_prefix",
+      "label": "LD Reference Prefix",
+      "help": "Optional DNAnexus folder or file prefix containing precomputed LD matrices (RDS/npz). If omitted, LD will be computed from supplied genotypes.",
+      "class": "string",
+      "optional": true
+    },
+    {
+      "name": "ld_reference_files",
+      "label": "LD Reference Files",
+      "help": "Optional array of LD reference artifacts (e.g., block map, LD matrices).",
+      "class": "array:file",
+      "optional": true
+    },
+    {
+      "name": "ldpred2_grid",
+      "label": "LDpred2 Grid Hyperparameters",
+      "help": "Comma-separated LDpred2 grid values (e.g., 'auto' or 'grid:p=1e-4;h2=0.1-0.4'). Defaults to LDpred2-auto.",
+      "class": "string",
+      "optional": true,
+      "default": "auto"
+    },
+    {
+      "name": "num_threads",
+      "label": "Thread Count",
+      "help": "Number of CPU threads allocated to LDpred2.",
+      "class": "int",
+      "optional": true,
+      "default": 8
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "score_table",
+      "label": "LDpred2 Scores",
+      "help": "Posterior mean polygenic scores per individual",
+      "class": "file",
+      "patterns": [
+        "*_ldpred2.scores.tsv"
+      ]
+    },
+    {
+      "name": "diagnostics_file",
+      "label": "LDpred2 Diagnostics",
+      "help": "JSON with harmonic match stats, convergence metrics, and LD provenance",
+      "class": "file",
+      "patterns": [
+        "*_ldpred2.diagnostics.json"
+      ]
+    },
+    {
+      "name": "log_file",
+      "label": "Runtime Log",
+      "help": "Console log capturing LDpred2 execution details",
+      "class": "file",
+      "patterns": [
+        "*_ldpred2.runtime.log"
+      ]
+    },
+    {
+      "name": "posterior_file",
+      "label": "Posterior Object",
+      "help": "Optional serialized LDpred2 posterior for QA",
+      "class": "file",
+      "patterns": [
+        "*_ldpred2.posterior.rds"
+      ],
+      "optional": true
+    }
+  ],
+  "runSpec": {
+    "file": "src/run_ldpred2.sh",
+    "interpreter": "bash",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0"
+  },
+  "execDepends": [
+    {
+      "name": "docker"
+    }
+  ],
+  "access": {
+    "network": [
+      "*"
+    ],
+    "project": "CONTRIBUTE"
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem3_ssd1_v2_x32",
+          "spotPolicy": "never"
+        }
+      }
+    }
+  },
+  "developers": [
+    "org-spartanbiostatslab"
+  ],
+  "authorizedUsers": [
+    "PUBLIC"
+  ]
+}

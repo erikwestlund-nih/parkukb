@@ -1,0 +1,133 @@
+# Docker Compose configuration for UKBB Parkinson's GERS Analysis
+# Configured for AMD64 development server with full parallelization
+
+version: '3.8'
+
+services:
+  # Main analysis container
+  analysis:
+    build:
+      context: ../..
+      dockerfile: jobs/01_create_analysis_container/Dockerfile
+      args:
+        R_VERSION: "4.4.1"
+        BUILD_DATE: ${BUILD_DATE:-}
+        VCS_REF: ${VCS_REF:-}
+        VERSION: ${VERSION:-1.0.0}
+      # Use BuildKit for better caching and parallelization
+      cache_from:
+        - ${REGISTRY:-ghcr.io/erikwestlund}/${IMAGE_NAME:-parkukb-analysis}:${VERSION:-1.0.0}
+
+    image: ${REGISTRY:-ghcr.io/erikwestlund}/${IMAGE_NAME:-parkukb-analysis}:${VERSION:-1.0.0}
+
+    container_name: parkukb-analysis
+
+    # Platform specification for AMD64 server
+    platform: linux/amd64
+
+    # Optional resource tuning (overrides via environment; defaults keep Docker's settings)
+    # docker compose run supports per-command overrides; keep compose file minimal for compatibility
+
+    # Environment variables for parallel processing
+    environment:
+      # R parallel settings
+      - R_DATATABLE_NUM_THREADS=${MAX_CPUS:-32}
+      - OMP_NUM_THREADS=${MAX_CPUS:-32}
+      - MKL_NUM_THREADS=${MAX_CPUS:-32}
+      - OPENBLAS_NUM_THREADS=${MAX_CPUS:-32}
+      - NUMEXPR_NUM_THREADS=${MAX_CPUS:-32}
+
+      # R memory settings
+      - R_MAX_VSIZE=${R_MAX_VSIZE:-64Gb}
+
+      # Build information
+      - BUILD_DATE=${BUILD_DATE:-}
+      - VCS_REF=${VCS_REF:-}
+      - VERSION=${VERSION:-1.0.0}
+
+      # DNAnexus credentials (loaded from .env file)
+      - DX_SECURITY_CONTEXT
+      - DX_PROJECT_CONTEXT_ID
+      - DX_WORKSPACE_ID
+      - DX_JOB_ID
+
+      # AWS credentials for DNAnexus (if needed)
+      - AWS_ACCESS_KEY_ID
+      - AWS_SECRET_ACCESS_KEY
+      - AWS_SESSION_TOKEN
+
+    # Volume mounts
+    volumes:
+      # Project code
+      - ../../:/work:rw
+
+      # Data directories (adjust paths as needed)
+      - ${DATA_DIR:-../../data}:/data:rw
+
+      # Results output
+      - ${RESULTS_DIR:-../../results}:/results:rw
+
+      # Cache directory for intermediate results
+      - ${CACHE_DIR:-../../data/cached}:/cache:rw
+
+      # Scratch space for temporary files
+      - ${SCRATCH_DIR:-../../data/scratch}:/scratch:rw
+
+      # R package library cache (speeds up rebuilds)
+      - r-library-cache:/usr/local/lib/R/site-library
+
+      # DNAnexus configuration
+      - ${DNANEXUS_CONFIG_DIR:-${HOME}/.dnanexus}:/root/.dnanexus:ro
+
+    # Working directory
+    working_dir: /work
+
+    # Networking
+    network_mode: bridge
+
+    # Healthcheck
+    healthcheck:
+      test: ["CMD", "R", "-e", "library(bigsnpr)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Smoke test service - runs tests and exits
+  test:
+    image: ${REGISTRY:-ghcr.io/erikwestlund}/${IMAGE_NAME:-parkukb-analysis}:${VERSION:-1.0.0}
+
+    container_name: parkukb-test
+
+    platform: linux/amd64
+
+    # Run smoke tests and exit
+    command: >
+      bash -c "
+        /opt/smoke-tests/test-tools.sh &&
+        /opt/smoke-tests/test-packages.R &&
+        cat /opt/package-manifest.csv
+      "
+
+    volumes:
+      - ./test-results:/test-results:rw
+
+    profiles:
+      - test
+
+# Named volumes for caching
+volumes:
+  r-library-cache:
+    driver: local
+
+# Networks (default bridge is usually fine)
+networks:
+  default:
+    driver: bridge

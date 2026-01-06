@@ -1,0 +1,22 @@
+Gene: APOE
+Cell_Type: Oli
+Chromosome: 19
+
+QC Thresholds:
+  AF difference threshold: 0.2
+  Palindromic SNP threshold: 0.45
+
+SNP Counts:
+  Total eQTL SNPs: 3852
+  Matched UKBB SNPs: 340
+  Match rate: 8.8%
+  Successfully harmonized: 339
+  Final weight file SNPs: 339
+
+Harmonization Actions:
+  direct: 339
+  no_match: 1
+
+Processing Timestamp: 2025-12-10T20:27:15Z
+Status: SUCCESS
+

@@ -1,0 +1,95 @@
+---
+title: "Job 01: Analysis Container Build & Smoke Test"
+author: "parkukb_v2"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: paged
+    embed-resources: true
+execute:
+  echo: true
+---
+
+```{r setup}
+framework::scaffold()
+```
+
+# Inputs
+
+- **Container build context**: `jobs/01_create_analysis_container/`
+  - `Dockerfile`, `docker-compose.yml`, `build.sh`, `run.sh`, `requirements.txt`.
+  - Test applet assets under `test-applet/`; production asset scaffolding under `build-applet/`.
+- **Configuration**: `config.yml` (`containers.analysis`) documents registry (`ghcr.io/jhbiostatcenter`), image (`parkukb-analysis`), and version tag.
+- **Helper scripts**:
+  - `./scripts/build-container.sh` — top-level entry point for local builds and pushes.
+  - `./scripts/01_run_container_smoke_test.sh` — DNAnexus smoke test launcher (new helper).
+- **Tooling prerequisites**:
+  - Docker ≥ 20.10 (`docker`, `docker compose`).
+  - DNAnexus `dx-toolkit` installed in repo virtual environment.
+  - Authentication to GitHub Container Registry and DNAnexus project.
+
+# Methods / Approach
+
+1. **Local build and validation**
+   - `./scripts/build-container.sh --version <tag> [--push]`
+   - Wraps job-local `build.sh`, executes docker-compose smoke tests, tags/pushes to GHCR when `--push` supplied.
+   - Script respects `REGISTRY`, `IMAGE_NAME`, and `VERSION` environment overrides.
+2. **DNAnexus smoke test**
+   - `./scripts/01_run_container_smoke_test.sh --container-image ghcr.io/...:<tag>`
+   - By default builds the test applet (`dx build -f jobs/01_create_analysis_container/test-applet`) and runs it via `dx run parkukb_container_smoke_test -icontainer_image=<ref>`.
+   - Supports `--skip-build`, `--async`, `--dry-run`, and `--yes` flags for parity with other job launchers.
+3. **Smoke test coverage**
+   - `test-applet/src/smoke_test.sh` validates:
+     - Container pull from GHCR.
+     - R package load (bigsnpr ≥1.12.18, tidyverse, survival, data.table).
+     - Python venv (`/opt/dxpy`) — imports dxpy, pandas, numpy, duckdb.
+     - Genomics tools — PLINK2, liftOver availability.
+     - Parallel execution and system profiling.
+     - Software bill of materials (SBOM) export.
+
+# Outputs
+
+- **Container artefact**: `ghcr.io/jhbiostatcenter/parkukb-analysis:<tag>` (pushed to GHCR).
+- **Smoke test results** (download for documentation—no sensitive data):
+  - `smoke_test_*.log` — console output of validation steps.
+  - `package_manifest.csv` — SBOM snapshot.
+  - `system_info.txt` — instance metadata (CPU, RAM, OS).
+- **Downstream updates**:
+  - Jobs 02–10 reference the container via DNAnexus asset (check `dxapp.json` `assetDepends` entries).
+  - `config.yml` should be updated if a new tag becomes canonical.
+
+# Dependencies
+
+- **Local**: Docker, git, bash, make.
+- **R packages**: Provided inside container (bigsnpr, bigstatsr, data.table, tidyverse, survival).
+- **Python packages**: Provided inside `/opt/dxpy` venv (dxpy, pandas, numpy, duckdb).
+- **External services**: GitHub Container Registry for image storage, DNAnexus for smoke-test execution.
+
+# Execution Summary
+
+```{r}
+knitr::kable(
+  tibble::tribble(
+    ~Step, ~Command, ~Notes,
+    "1", "./scripts/build-container.sh --version 2.3 --push", "Build + push GHCR image (update version as needed).",
+    "2", "./scripts/01_run_container_smoke_test.sh --container-image ghcr.io/jhbiostatcenter/parkukb-analysis:2.3", "Builds applet (unless --skip-build) and launches DNAnexus smoke test.",
+    "3", "dx download <job-id>:smoke_test_*.log", "Retrieve summary logs for documentation (no genotype data).",
+    "4", "dx download <job-id>:package_manifest.csv system_info.txt", "Capture SBOM and environment report."
+  )
+)
+```
+
+# Results Summary
+
+- Latest successful tag: `2.10` (see `config.yml` and GHCR registry).
+- Smoke test verifies:
+  - R + Python environment parity with downstream jobs.
+  - Genomic tooling availability (PLINK2, liftOver).
+  - Multi-threading configuration on DNAnexus `mem1_ssd2_v2_x8`.
+  - SBOM export for provenance tracking.
+- Any changes to container dependencies should trigger:
+  - Rebuild via `build-container.sh`.
+  - Smoke test rerun via `01_run_container_smoke_test.sh`.
+  - Update of downstream `assetDepends` in job `dxapp.json`.

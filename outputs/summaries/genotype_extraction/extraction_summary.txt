@@ -1,0 +1,51 @@
+# Job 04: Genotype Extraction Summary
+
+Date: 2025-10-30
+
+## Overview
+
+Total extracted BGEN files: 935
+
+Location: /outputs/extracted_genotypes/
+
+Status: Complete
+
+## Files
+
+- All gene-cell combinations successfully extracted
+- Files organized by chromosome: /outputs/extracted_genotypes/chr{N}/{gene}_{cell}.bgen
+- QC files available for each combination
+
+## Sample QC Files
+
+See all_qc_raw.txt for first 50 QC file contents (concatenated).
+
+Individual QC files available on DNAnexus at:
+/outputs/extracted_genotypes/chr{N}/{gene}_{cell}_qc.txt
+
+## Extraction Details
+
+Each combination includes:
+- Gene: Target gene symbol
+- Cell Type: eQTL cell type
+- Chromosome: Genomic chromosome
+- Genomic Window: Gene region ± buffer
+- BGEN File: Extracted genotype file
+- File Size: ~300 MB per file (typical)
+- Status: SUCCESS (all 935 files)
+
+## Next Steps
+
+Extracted genotypes feed into:
+- Job 05: Format genotypes for PRS (BGEN → PLINK)
+- Job 06: Harmonize with eQTL weights
+
+## Notes
+
+For detailed per-combination statistics, use:
+```bash
+source .venv/bin/activate
+dx cat <file-id>  # For specific QC file
+```
+
+Full dataset represents all 935 gene-cell combinations across all chromosomes.

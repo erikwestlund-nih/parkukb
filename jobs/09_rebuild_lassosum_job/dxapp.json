@@ -1,0 +1,186 @@
+{
+  "name": "parkukb_v2_lassosum",
+  "title": "ParkUKB v2: Lassosum Scoring",
+  "summary": "Run lassosum2 across configurable lambda/s grids using harmonised weights and PLINK genotypes.",
+  "description": "Consumes harmonised Job 06 weights and Job 05 PLINK shards, harmonises alleles via bigsnpr::snp_match, imputes missing dosages, and evaluates lassosum2 grids inside the shared analysis container. Outputs per-grid scores, betas, and diagnostics for QA.",
+  "version": "2.3",
+  "inputSpec": [
+    {
+      "name": "weight_file",
+      "label": "Harmonised Weight File",
+      "help": "Tab-delimited weights from Job 06 (columns: SNP, CHR, POS, A1, A2, BETA, SE, P)",
+      "class": "file",
+      "patterns": [
+        "*_weights.txt"
+      ],
+      "optional": false
+    },
+    {
+      "name": "bed_files",
+      "label": "PLINK BED Files",
+      "help": "One or more PLINK bed files for the target combination (Job 05 outputs)",
+      "class": "array:file",
+      "patterns": [
+        "*.bed"
+      ],
+      "optional": false
+    },
+    {
+      "name": "bim_files",
+      "label": "PLINK BIM Files",
+      "help": "Matching PLINK bim files",
+      "class": "array:file",
+      "patterns": [
+        "*.bim"
+      ],
+      "optional": false
+    },
+    {
+      "name": "fam_file",
+      "label": "PLINK FAM File",
+      "help": "Target sample information",
+      "class": "file",
+      "patterns": [
+        "*.fam"
+      ],
+      "optional": false
+    },
+    {
+      "name": "gene",
+      "label": "Gene Symbol",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "cell_type",
+      "label": "Cell Type",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "chromosomes",
+      "label": "Chromosomes",
+      "help": "Comma-separated chromosome labels present in the genotype shards",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "ld_reference_files",
+      "label": "LD Reference Files",
+      "help": "Optional LD reference artefacts (RDS JSON, etc.)",
+      "class": "array:file",
+      "optional": true
+    },
+    {
+      "name": "ld_reference_dir",
+      "label": "LD Reference Directory",
+      "help": "Directory within the container that already contains LD reference files.",
+      "class": "string",
+      "optional": true
+    },
+    {
+      "name": "lambda_grid",
+      "label": "Lambda Grid",
+      "help": "Comma-separated lambda values (e.g., 0.001,0.01,0.1,1)",
+      "class": "string",
+      "optional": true,
+      "default": "0.001,0.01,0.05,0.1,0.5,1"
+    },
+    {
+      "name": "s_grid",
+      "label": "s Grid",
+      "help": "Comma-separated s values (e.g., 0.2,0.5,0.8,1.0)",
+      "class": "string",
+      "optional": true,
+      "default": "0.2,0.5,0.8,1"
+    },
+    {
+      "name": "effective_sample_size",
+      "label": "Effective Sample Size",
+      "help": "Optional effective sample size per gene/cell (overrides weight metadata)",
+      "class": "float",
+      "optional": true
+    },
+    {
+      "name": "num_threads",
+      "label": "Thread Count",
+      "help": "CPU threads for computation",
+      "class": "int",
+      "optional": true,
+      "default": 8
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "score_table",
+      "label": "Lassosum Scores",
+      "help": "Posterior scores per lambda/s combination",
+      "class": "file",
+      "patterns": [
+        "*_lassosum.scores.tsv"
+      ]
+    },
+    {
+      "name": "beta_file",
+      "label": "Lassosum Betas",
+      "help": "Serialized coefficient matrix",
+      "class": "file",
+      "patterns": [
+        "*_lassosum.betas.rds"
+      ],
+      "optional": true
+    },
+    {
+      "name": "diagnostics_file",
+      "label": "Lassosum Diagnostics",
+      "help": "JSON with grid metadata and QC stats",
+      "class": "file",
+      "patterns": [
+        "*_lassosum.diagnostics.json"
+      ]
+    },
+    {
+      "name": "log_file",
+      "label": "Runtime Log",
+      "help": "Console log (R output)",
+      "class": "file",
+      "patterns": [
+        "*_lassosum.runtime.log"
+      ]
+    }
+  ],
+  "runSpec": {
+    "file": "src/run_lassosum.sh",
+    "interpreter": "bash",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0"
+  },
+  "execDepends": [
+    {
+      "name": "docker"
+    }
+  ],
+  "access": {
+    "network": [
+      "*"
+    ],
+    "project": "CONTRIBUTE"
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem3_ssd1_v2_x32",
+          "spotPolicy": "never"
+        }
+      }
+    }
+  },
+  "developers": [
+    "org-spartanbiostatslab"
+  ],
+  "authorizedUsers": [
+    "PUBLIC"
+  ]
+}

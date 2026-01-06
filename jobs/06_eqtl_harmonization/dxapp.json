@@ -1,0 +1,109 @@
+{
+  "name": "parkukb_v2_harmonize_eqtl",
+  "title": "ParkUKB v2: Harmonize eQTL Summary Statistics",
+  "summary": "Harmonize eQTL data with UK Biobank genotypes for PRS analysis",
+  "description": "Matches eQTL SNPs to UKBB genotypes by position, harmonizes allele codes with strand flipping, handles palindromic SNPs, validates allele frequency concordance, and generates weight files for PRS methods.",
+  "version": "1.0.0",
+  "inputSpec": [
+    {
+      "name": "eqtl_file",
+      "label": "eQTL Summary Statistics",
+      "help": "Tab-delimited file with columns: SNP, CHR, BP, A1, A2, BETA, SE, P",
+      "class": "file",
+      "patterns": ["*.txt", "*.tsv"],
+      "optional": false
+    },
+    {
+      "name": "bim_file",
+      "label": "PLINK BIM File",
+      "help": "PLINK .bim file from Job 05 with UKBB genotype variants",
+      "class": "file",
+      "patterns": ["*.bim"],
+      "optional": false
+    },
+    {
+      "name": "freq_file",
+      "label": "PLINK Frequency File",
+      "help": "PLINK .afreq file from Job 05 with allele frequencies",
+      "class": "file",
+      "patterns": ["*.afreq"],
+      "optional": false
+    },
+    {
+      "name": "gene",
+      "label": "Gene Symbol",
+      "help": "Gene symbol (e.g., APOE)",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "cell_type",
+      "label": "Cell Type",
+      "help": "Cell type (e.g., Ast, Exc, Mon)",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "chromosome",
+      "label": "Chromosome",
+      "help": "Chromosome number (1-22, X, or Y)",
+      "class": "string",
+      "optional": false
+    },
+    {
+      "name": "af_threshold",
+      "label": "Allele Frequency Threshold",
+      "help": "Maximum allowed AF difference between eQTL and UKBB (default: 0.20)",
+      "class": "float",
+      "optional": true,
+      "default": 0.20
+    },
+    {
+      "name": "palindromic_threshold",
+      "label": "Palindromic SNP AF Threshold",
+      "help": "Exclude palindromic SNPs if AF in range (default: 0.45-0.55)",
+      "class": "float",
+      "optional": true,
+      "default": 0.45
+    }
+  ],
+  "outputSpec": [
+    {
+      "name": "weight_file",
+      "label": "Harmonized Weight File",
+      "help": "Tab-delimited weight file for PRS methods",
+      "class": "file",
+      "patterns": ["*_weights.txt"]
+    },
+    {
+      "name": "qc_summary",
+      "label": "QC Summary Report",
+      "help": "Harmonization QC report with match statistics",
+      "class": "file",
+      "patterns": ["*_qc_summary.txt"]
+    }
+  ],
+  "runSpec": {
+    "file": "src/harmonize_eqtl.sh",
+    "interpreter": "bash",
+    "distribution": "Ubuntu",
+    "release": "20.04",
+    "version": "0"
+  },
+  "access": {
+    "network": ["*"],
+    "project": "CONTRIBUTE"
+  },
+  "regionalOptions": {
+    "aws:eu-west-2": {
+      "systemRequirements": {
+        "*": {
+          "instanceType": "mem1_ssd1_v2_x2",
+          "spotPolicy": "never"
+        }
+      }
+    }
+  },
+  "developers": ["org-spartanbiostatslab"],
+  "authorizedUsers": ["PUBLIC"]
+}

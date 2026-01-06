@@ -1,0 +1,16 @@
+Metric	Value
+Total_participants	502129
+PD_cases_prevalent	899
+PD_cases_incident	3515
+PD_cases_all_cause	4869
+Controls	497260
+Percent_prevalent	0.18
+Percent_incident	0.7
+Males	228973
+Females	273156
+PD_cases_male	2994
+PD_cases_female	1875
+Mean_age_at_recruitment	56.5
+Mean_age_at_diagnosis	69.6
+Processing_date	2025-10-26
+Processing_version	2.0.0

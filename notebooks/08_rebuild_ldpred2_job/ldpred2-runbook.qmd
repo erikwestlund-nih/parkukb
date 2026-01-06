@@ -1,0 +1,59 @@
+---
+title: "Job 08 LDpred2 Runbook"
+author: "parkukb_v2"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: kable
+    css: ../styles.css
+execute:
+  echo: true
+---
+
+```{r setup}
+framework::scaffold()
+```
+
+## Smoke Test Results
+
+Test case: APOE / Ast / Chr19
+
+**SNP Matching:**
+
+- Total weight SNPs: 339
+- Matched to genotypes: 294
+- Unmatched: 45
+- Flipped alleles: 0
+- Swapped alleles: 0
+
+**LDpred2 Model:**
+
+- Mode: auto
+- Threads: 8
+- MCMC iterations: 1500
+
+**Chain Diagnostics:**
+
+- Estimated h²: 0.001 (SD: 0.0046)
+- Polygenicity (p): 0.038 (SD: 0.2567)
+
+**Status:** Successful completion
+
+## Expected Outputs
+
+```{r expected-outputs}
+tibble::tribble(
+  ~artifact, ~description,
+  "{gene}_{cell}_ldpred2_scores.tsv", "Participant scores from LDpred2",
+  "{gene}_{cell}_diagnostics.json", "Model metadata (mode, ESS, SNP counts)",
+  "{gene}_{cell}.log", "Runtime log from the LDpred2 pipeline"
+)
+```
+
+## Single-Window Smoke Test Command
+
+```
+./scripts/job-08/run_single_job.sh
+```

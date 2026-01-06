@@ -1,0 +1,31 @@
+# Python package requirements for UKBB Parkinson's Analysis
+# Pin versions for reproducibility
+
+# DNAnexus CLI and dependencies
+dxpy==0.391.0
+argcomplete==3.6.0
+websocket-client==1.7.0
+
+# Data processing
+pandas==2.2.3
+numpy==2.2.3
+duckdb==1.2.2
+
+# Scientific computing (PRS-CS)
+scipy==1.15.1
+h5py==3.12.1
+
+# Utilities
+psutil==7.0.0
+python-dateutil==2.9.0.post0
+pytz==2025.1
+tzdata==2025.1
+pyyaml==6.0.2
+six==1.17.0
+
+# Network and security
+certifi==2025.1.31
+urllib3==2.1.0
+
+# Hash/checksum utilities
+crc32c==2.7.1

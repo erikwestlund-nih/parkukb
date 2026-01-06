@@ -1,0 +1,202 @@
+default:
+  # --------------------------------------------------------------------------
+  # Project Metadata
+  # --------------------------------------------------------------------------
+  project_type: project  # Type: project, course, or presentation
+
+  # Project author information (used in notebooks, reports, etc.)
+  author:
+    name: "Erik Westlund"
+    email: "ewestlund@jhu.edu"
+    affiliation: "Johns Hopkins Bloomberg School of Public Health"
+
+  # --------------------------------------------------------------------------
+  # Package Dependencies
+  # --------------------------------------------------------------------------
+  # Packages to install and optionally auto-load during scaffold()
+  # Use auto_attach: true to load automatically, false to install only
+  # Version pinning: dplyr@1.1.0, user/repo@branch
+  # --------------------------------------------------------------------------
+  packages:
+    # Tidyverse packages for data manipulation and visualization
+    - name: dplyr
+      auto_attach: true
+    - name: tidyr
+      auto_attach: true
+    - name: ggplot2
+      auto_attach: true
+    - name: readr
+      auto_attach: true
+    - name: knitr
+      auto_attach: true
+    - name: DT
+      auto_attach: true
+      description: "Interactive HTML tables for notebooks"
+
+    # Genomic data packages for manifest generation (Job 03)
+    - name: biomaRt
+      auto_attach: false
+      source: bioconductor
+      description: "Gene coordinate retrieval from Ensembl BioMart (hg19/hg38)"
+
+    # Note: framework, styler, and rmarkdown are installed automatically
+    # when you enable renv based on your project configuration
+
+  # --------------------------------------------------------------------------
+  # Project Directories
+  # --------------------------------------------------------------------------
+  # Define the core directory structure for your project.
+  # Most users can leave these as defaults.
+  # All paths are relative to the project root.
+  # --------------------------------------------------------------------------
+  directories:
+    # Source code and notebooks
+    notebooks: notebooks          # Where make_notebook() creates files
+    scripts: scripts              # Where make_script() creates files
+    functions: functions          # Single dir or list: [functions, helpers]
+
+    # Analysis outputs
+    results_public: results/public    # Shareable outputs (plots, reports)
+    results_private: results/private  # Private outputs (internal reports)
+
+    # Data and caching
+    cache: data/cached            # Cached computation results
+    scratch: data/scratch         # Temporary workspace
+
+  # --------------------------------------------------------------------------
+  # Project Behavior
+  # --------------------------------------------------------------------------
+  # Default notebook format for make_notebook() (quarto or rmarkdown)
+  default_notebook_format: quarto
+
+  # Random seed for reproducibility
+  # Set during scaffold() to ensure consistent random operations
+  # Use YYYYMMDD format (e.g., 20241016) or any integer
+  # Set to null to disable automatic seeding
+  # Falls back to global ~/.frameworkrc FW_SEED if not specified
+  seed: 20241016
+
+  # --------------------------------------------------------------------------
+  # Data Catalog
+  # --------------------------------------------------------------------------
+  # Simple approach: Define data sources inline
+  # Complex projects: Use split file (data: settings/data.yml)
+  # --------------------------------------------------------------------------
+  data:
+    # Gene-Cell Target Manifests (Job 03)
+    source:
+      public:
+        druggable_genome_genes:
+          path: data/source/public/druggable_genome_genes.txt
+          type: txt
+          description: "85 Parkinson's disease druggable genome target genes"
+          source: "v1 project gene-cell combinations"
+          created: "2025-10-25"
+
+        druggable_genome_coordinates:
+          path: data/source/public/druggable_genome_coordinates_hg19.csv
+          type: csv
+          description: "Gene coordinates for 85 druggable targets (hg19/GRCh37)"
+          source: "Ensembl BioMart GRCh37 archive"
+          genome_build: "hg19"
+          created: "2025-10-25"
+
+        cell_types:
+          path: data/source/public/cell_types.csv
+          type: csv
+          description: "11 cell types (9 brain + 2 immune) for eQTL analysis"
+          created: "2025-10-25"
+
+      private:
+        eqtl_file_catalog:
+          path: data/source/private/eqtl_file_manifest_detailed.csv
+          type: csv
+          description: "eQTL file locations and IDs from DNAnexus platform"
+          source: "catalog_eqtl_files.sh output"
+          note: "Run catalog script on DNAnexus to regenerate"
+          created: "2025-10-25"
+
+    final:
+      public:
+        gene_cell_manifest:
+          path: data/final/public/gene_cell_manifest_v1.0.csv
+          type: csv
+          description: "Master gene-cell manifest with genomic windows and eQTL file IDs"
+          version: "1.0"
+          genome_build: "hg19"
+          data_source: "PsychENCODE"
+          window_kb: 100
+          total_combinations: 935
+          with_eqtl: 870
+          coverage_pct: 93.0
+          created: "2025-10-25"
+
+    # v1 Reference Data (for validation)
+    v1_reference:
+      gene_cell_combinations:
+        path: ../parkukb/scripts/gers/gene_cell_combinations.csv
+        type: csv
+        description: "v1 gene-cell combinations for validation"
+        note: "Only used for v2 manifest validation, not required for production. Path is relative to project root."
+
+  # --------------------------------------------------------------------------
+  # Database Connections
+  # --------------------------------------------------------------------------
+  # Simple approach: Define connections inline
+  # Complex projects: Use split file (connections: settings/connections.yml)
+  #
+  # ⚠️ PRECEDENCE RULE: Main config ALWAYS wins
+  # If you define 'default_connection' here AND in settings/connections.yml,
+  # the value here takes precedence. Framework will warn about the conflict.
+  # --------------------------------------------------------------------------
+  connections:
+    # Example: Uncomment and modify
+    # db:
+    #   driver: postgresql
+    #   host: !expr Sys.getenv("DB_HOST")
+    #   database: !expr Sys.getenv("DB_NAME")
+    #   user: !expr Sys.getenv("DB_USER")
+    #   password: !expr Sys.getenv("DB_PASS")
+
+  # Split File Example:
+  # To use split files for complex configurations:
+  #   1. Create settings/connections.yml
+  #   2. Replace the connections section above with:
+  #      connections: settings/connections.yml
+  #   3. Keep top-level keys here in main config.yml:
+  #      default_connection: db  # ← Keep in main config, not split file!
+
+  # Security settings
+  security:
+    data_key: !expr Sys.getenv("DATA_ENCRYPTION_KEY", "")
+    results_key: !expr Sys.getenv("RESULTS_ENCRYPTION_KEY", "")
+
+  # --------------------------------------------------------------------------
+  # Container Configuration
+  # --------------------------------------------------------------------------
+  # Docker/Apptainer images for DNAnexus platform execution
+  # NEVER use :latest tag - always version for reproducibility
+  # --------------------------------------------------------------------------
+  containers:
+    analysis:
+      registry: ghcr.io/jhbiostatcenter
+      image: parkukb-analysis
+      version: "2.3"
+      platform: linux/amd64
+      full_name: "ghcr.io/jhbiostatcenter/parkukb-analysis:2.3"
+      # DNAnexus asset ID (populated after dx-docker create-asset)
+      dx_asset_id: ""  # Update after creating DNAnexus asset
+
+  # --------------------------------------------------------------------------
+  # AI Assistant Configuration
+  # --------------------------------------------------------------------------
+  ai:
+    canonical_file: "CLAUDE.md"
+
+  # --------------------------------------------------------------------------
+  # Git Hooks
+  # --------------------------------------------------------------------------
+  git:
+    hooks:
+      ai_sync: true
+      data_security: true

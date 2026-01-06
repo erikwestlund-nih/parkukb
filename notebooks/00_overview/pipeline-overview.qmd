@@ -1,0 +1,460 @@
+---
+title: "Pipeline Overview"
+author: "parkukb_v2"
+date: "`r Sys.Date()`"
+format:
+  html:
+    toc: true
+    code-fold: true
+    df-print: paged
+    embed-resources: true
+    css: ../styles.css
+execute:
+  echo: true
+---
+
+```{r setup}
+framework::scaffold()
+```
+
+## Overview
+
+- **Goal**: Quantify Parkinson’s disease genetic risk by deriving gene-expression–weighted polygenic scores for 80+ drug-target genes across 11 immune and brain cell types in UK Biobank participants.
+- **Workflow structure**: Numbered jobs (`01`–`10`) cover container build, phenotype preparation, genotype processing, and scoring engines; notebooks mirror each job directory.
+- **Data governance**: Public inputs live under `data/source/public/`; sensitive artifacts remain on DNAnexus with documentation relying on summary files only.
+- **Environment config**: `.env` supplies DNAnexus project IDs, dataset handles, and default destination folders consumed via `JOBxx_*` / `DX_*` variables.
+
+## My Understanding of the Science
+
+1. Others ran eQTL studies, which are GWAS where the outcome (Y) is gene expression instead of a phenotype. They measured real RNA expression, ran genotype -> expression regressions, and produced effect sizes for each SNP x gene pair (the eQTL weights).  Basically, a GWAS with expression instead of phenotype.
+2. Those eQTL effect sizes become an input where each one tells us how much a given SNP changes the expression of a specific gene, sometimes separately for each tissue or cell type.
+3. We use UK Biobank genotype data to collect all the SNPs that belong to each gene's eQTL model.
+4. For each individual, we apply the eQTL weights to their genotypes and sum across SNPs to compute predicted expression for that gene: predicted expression = weighted sum of the person’s genotypes. The weights can be refined or derived using methods such as PRSice-2, LDpred2, lassosum, or PRS-CS to account for linkage disequilibrium and improve effect-size estimation.
+5. This gives one predicted expression value per gene per person.
+6. [Next step]: We run a regression of phenotype on predicted expression: phenotype = α + B × predicted expression + error. The coefficient B is the gene-level effect estimate, which we interpret as how strongly genetically predicted expression of that gene (in that cell type) is associated with the phenotype.
+7.	Interpreting B:
+- Positive = higher genetically driven expression increases risk or trait value.
+- Negative = protective or lower risk.
+- Near zero = no evidence of mediation through that gene’s expression.
+
+## 1. Container Build & Validation (Job 01)
+
+**Build container (local machine)**
+
+```bash
+./scripts/build-container.sh --version <tag> --push
+```
+
+**Smoke test on DNAnexus**
+
+```bash
+./scripts/01_run_container_smoke_test.sh \
+  --container-image ghcr.io/jhbiostatcenter/parkukb-analysis:<tag>
+```
+
+After the job completes, download the summary artefacts:
+
+```bash
+dx download <job-id>:smoke_test_*.log
+dx download <job-id>:package_manifest.csv
+dx download <job-id>:system_info.txt
+```
+
+## 2. Extract Phenotype Data (Job 02)
+
+- Inputs: DNAnexus dataset ID, optional field list.
+- Launchers:
+  - Deploy applet:
+
+    ```bash
+    ./scripts/job-02/deploy.sh
+    ```
+
+  - Run smoke test (chr19 triad):
+
+    ```bash
+    ./scripts/job-02/run_single_job.sh --yes \
+      [--test] \
+      [--dataset project-XXX:dataset-parkinsons]
+    ```
+
+  - Submit production extraction:
+
+    ```bash
+    ./scripts/job-02/run_all_jobs.sh --yes \
+      [--dataset project-XXX:dataset-parkinsons] \
+      [--destination /outputs/phenotypes/]
+    ```
+- Environment: dataset and destination defaults resolve via `JOB02_*` / `DX_*` variables in `.env`.
+
+**Comprehensive phenotypes (`*_phenotypes.csv`)**
+
+| Column group | Columns |
+|--------------|---------|
+| Identifiers | eid |
+| PD outcomes (ADO) | pd_ado_status; pd_ado_prevalent; pd_ado_incident; parkinsons_report_date; parkinsons_report_source |
+| PD outcomes (all-cause) | pd_all_cause_status; pd_all_cause_prevalent; pd_all_cause_incident; all_cause_parkinsons_report_date; all_cause_parkinsons_report_source |
+| PD outcomes (self-report) | pd_self_report_status; pd_self_report_prevalent; pd_self_report_incident; self_reported_pd_date |
+| PD outcomes (combined) | pd_combined_status; pd_combined_prevalent; pd_combined_incident |
+| Age at diagnosis | age_at_pd_diagnosis_ado; age_at_pd_diagnosis_self_report; age_at_pd_diagnosis_combined |
+| Demographics | sex; year_of_birth; month_of_birth; age_at_recruitment; age_first_assessment_date; ethnic_background; ethnic_background_detailed |
+| Key dates | first_assessment_date; date_lost_to_followup; lost_to_followup_reason |
+| Lifestyle | bmi; smoking_status; alcohol_intake_frequency; coffee_intake; sleep_duration |
+| Environmental / occupational | worked_with_pesticides; handedness; daytime_dozing |
+| Socioeconomic | townsend_deprivation_index; age_completed_education |
+| Family history | father_illnesses; mother_illnesses; sibling_illnesses |
+**PLINK phenotypes**
+
+- `*_ado_plink.txt`: columns FID, IID, PD (primary ADO cases vs controls)
+- `*_ado_incident_plink.txt`: columns FID, IID, PD (incident-only phenotype)
+
+**Covariates**
+
+- `*_covariates.txt`: columns FID, IID, AGE, SEX, BMI, ETHNIC, SMOKING
+
+**Summary & inventory**
+
+- `*_summary.txt`: columns Metric, Value (case counts, cohort size, QC stats)
+- `*_data_profile.txt`: plain-text report (column inventory, missingness, stratified summaries)
+- `*_field_manifest.csv`: columns field_id, field_name, description (UKBB field catalog)
+
+## 3. Curate Target Manifests (Job 03)
+
+- Inputs: gene list, gene coordinates, cell catalog, eQTL manifest.
+- Output: `data/final/public/gene_cell_manifest_v1.0.csv` with genomic windows and DNAnexus eQTL IDs.
+- Utilities: manifest generation functions in `functions/`; notebooks capture QC summaries.
+
+**Preview (static sample)**
+
+```{r job03_manifest_preview, echo=FALSE}
+manifest_path <- file.path("data", "final", "public", "gene_cell_manifest_v1.0.csv")
+manifest <- readr::read_csv(manifest_path, show_col_types = FALSE)
+knitr::kable(
+  head(manifest, 10),
+  caption = "First 10 rows of gene_cell_manifest_v1.0.csv"
+)
+```
+
+Purpose: anchors the gene × cell inventory for Jobs 04–07, ties each entry to the correct eQTL asset, and preserves provenance so later reruns can be validated.
+
+Column usage:
+
+- `gene`, `ensembl_gene_id`: Feed naming and traceability in Jobs 04–06.
+- `cell_type`, `combination`: Provide the cell label used for batching and output paths.
+- `chromosome`, `gene_start`, `gene_end`: Set the base window for `qctool` extraction and QC audits.
+- `window_start`, `window_end`, `window_kb`, `window_clamped`: Define extended buffers and flag truncated windows near chromosome ends.
+- `eqtl_file_id`, `eqtl_local_path`, `file_size_bytes`: Identify and sanity-check the DNAnexus eQTL resource before harmonization.
+- `eqtl_snp_count`: Expected variant count for downstream QC comparisons.
+- `genome_build`, `data_source`: Document reference build and origin to ensure compatibility with UKBB genotypes.
+- `created_date`, `version`: Version metadata used when pinning manifests in configs.
+- `category`: High-level grouping for reporting and batch prioritization.
+- `md5_hash`: Integrity check before launching DNAnexus jobs at scale.
+
+## 4. Extract Genotype Windows (Job 04)
+
+- Inputs: job manifest (`data/final/public/gene_cell_manifest_v1.0.csv`), DNAnexus BGEN/BGI/sample files.
+- Method: swiss-army-knife jobs submitting `qctool` extraction per gene-cell window.
+- Outputs: `/outputs/extracted_genotypes/chr{CHR}/{gene}_{cell}.bgen` plus QC text in `/qc/`.
+- Launchers:
+  - Smoke test (single gene/cell):
+
+    ```bash
+./scripts/job-04/run_single_job.sh --chromosome 19 --gene APOE --cell Ast --yes [--test]
+    ```
+  - Batch submission:
+
+    ```bash
+./scripts/job-04/run_all_jobs.sh --yes [--chromosome all] [--mode bulk]
+    ```
+  - Monitor submissions:
+
+    ```bash
+./jobs/04_extract_bgen_regions/scripts/monitor_extraction.sh bgen_extraction_submission_<timestamp>.csv
+    ```
+- Environment: source/destination defaults come from `JOB04_*` / `DX_DEST_*` variables in `.env`.
+
+Steps:
+
+1. Read the manifest to enumerate gene × cell windows and their chromosome intervals.
+2. For each row, launch a DNAnexus Swiss Army Knife job pointed at the chromosome-wide BGEN.
+3. Run `qctool` in the container to clip variants within `[window_start, window_end]`.
+4. Write the per-window BGEN subset and QC log to the designated output path.
+5. Repeat across all manifest rows to scale out extraction in parallel.
+
+`qctool` call inside each job (shape only):
+
+```bash
+qctool \
+  -g /mnt/input/bgen/ukbb_chr${CHR}.bgen \
+  -incl-range ${WINDOW_START}-${WINDOW_END} \
+  -og /mnt/output/extracted_genotypes/chr${CHR}/${GENE}_${CELL}.bgen \
+  -os /mnt/output/qc/${GENE}_${CELL}_extraction.txt
+```
+
+Questions:
+
+- Is a fixed upstream/downstream buffer the right default for windows?
+- Should any genotype QC happen during extraction instead of downstream?
+
+## 5. Format Genotypes for PRS (Job 05)
+
+- Inputs: extracted BGEN files from Job 04, manifest metadata, Dispensed `.sample` file.
+- Method: Convert BGEN to PLINK binary with QC filters inside analysis container.
+- Outputs: PLINK files and QC summaries per gene-cell combo under `/outputs/formatted_genotypes/`.
+- Launchers:
+  - Deploy applet:
+
+    ```bash
+./scripts/job-05/deploy.sh
+    ```
+  - Smoke test (single gene/cell):
+
+    ```bash
+./scripts/job-05/run_single_job.sh --chromosome 19 --gene APOE --cell Ast --yes [--test]
+    ```
+  - Batch submission:
+
+    ```bash
+./scripts/job-05/run_all_jobs.sh --chromosome all --yes [--maf 0.01 --hwe 1e-6 --geno 0.05]
+    ```
+- Environment: destination/QC defaults resolve via `JOB05_*` and `DX_DEST_FORMAT*` entries in `.env`.
+
+Steps:
+
+1. Read the manifest row for the gene × cell window to locate chromosome, window bounds, and Job 04 BGEN path; mount the Dispensed `.sample` file and stage inputs in scratch.
+2. Validate presence of BGEN, `.sample`, and manifest metadata; log run parameters (gene, cell, chromosome, manifest version) into the QC header.
+3. Run `qctool` to export the windowed BGEN to a temporary VCF, applying requested `--maf`, `--hwe`, and `--geno` filters while preserving sample order via the `.sample` file.
+4. Execute `plink2` to convert the filtered VCF into `.bed/.bim/.fam`, retaining variant annotations and gene/cell identifiers.
+5. Write QC summaries capturing variant/sample counts before/after each filter, listing removed variants per threshold, and hashing input artifacts.
+6. Place outputs in `/outputs/formatted_genotypes/chr{CHR}/{gene}_{cell}/`: create the directory if missing, write the `.bed/.bim/.fam` trio named after the gene × cell combo, drop the QC log in the same folder, and emit checksums so downstream jobs can verify integrity.
+
+Questions:
+
+- Are the default `--maf`, `--hwe`, and `--geno` thresholds appropriate, or should we expose more granular per-window controls?
+- What extra QC metrics or logging would help auditing?
+
+## 6. Harmonize eQTL Weights (Job 06)
+
+- Inputs: Job 05 PLINK files (`.bed/.bim/.fam`), eQTL summary stats (DNAnexus IDs from manifest).
+- Method: Align eQTL summary statistics with PLINK alleles (strand flips, palindromic SNP handling).
+- Outputs: `/outputs/harmonized_weights/chr{CHR}/{gene}_{cell}_weights.txt` and QC summary.
+- Launchers:
+  - Deploy applet:
+
+    ```bash
+./scripts/job-06/deploy.sh
+    ```
+  - Smoke test (single gene/cell):
+
+    ```bash
+./scripts/job-06/run_single_job.sh --chromosome 19 --gene APOE --cell Ast --yes [--test]
+    ```
+- Batch submission:
+
+    ```bash
+./scripts/job-06/run_all_jobs.sh --chromosome all --yes
+    ```
+- Environment: weight/genotype destinations pull from `JOB06_*` / `DX_DEST_*` variables defined in `.env`.
+
+Steps:
+
+1. Read the manifest row to resolve chromosome, gene × cell label, PLINK shard location, and the DNAnexus ID for the corresponding eQTL summary statistics file.
+2. Stage the PLINK `.bed/.bim/.fam` trio and download the eQTL stats into scratch, verifying hashes and logging manifest version, weight release tag, and container image.
+3. Normalize variant identifiers across both inputs (e.g., force `chr:pos_ref_alt`), enforce genome build assumptions, and drop duplicates before comparison.
+4. Run the harmonization routine to align effect/reference alleles: detect strand flips, handle case-insensitive allele codes, and pre-flag palindromic SNPs for special treatment.
+5. Apply filtering rules: flip allele codes where orientation differs, drop variants failing allele agreement or missing in either source, and track counts for each decision path.
+6. Write the harmonized weight file to `/outputs/harmonized_weights/chr{CHR}/{gene}_{cell}_weights.txt`: sort by genomic position, include harmonized effect allele/beta/SE columns, append metadata (manifest version, flip counts, drop counts), and persist an MD5 so downstream jobs can verify integrity before scoring.
+7. Emit the QC summary alongside the weight file documenting totals before/after harmonization, allele flip statistics, palindromic exclusions, and hash values of all inputs.
+
+Questions:
+
+- Palindromic SNP handling: drop by default, or keep when allele frequencies are clearly non-ambiguous (e.g., MAF < 0.4 and AF concordant)?
+- Allele-frequency concordance: require AF difference between eQTL and UKB to be ≤ X (e.g., 0.10) before keeping a SNP, or allow a wider tolerance?
+- INFO/MAF gating for weights: exclude variants with low imputation INFO (< 0.8) or very low MAF (< 0.01) at harmonization time, or leave filtering to scoring jobs?
+- Strand/flip policy: auto-flip whenever alleles match after flipping, or enforce an additional AF agreement check?
+- Fail vs. warn: if >Y% of SNPs for a gene drop during harmonization, should the job hard-fail for review or continue with a warning?
+
+## 7. PRSice2 Scoring (Job 07)
+
+- Inputs: harmonized weight file from Job 06, matching PLINK `.bed/.bim/.fam` shard, and manifest metadata (gene, cell, chromosome).
+- Method: Runs PRSice2 (clumping + thresholding) inside the container to produce per-individual scores for each weight set, enforcing allele concordance against the harmonized weights.
+- Outputs: `.all_score` file (PRS per participant), summary table, PRSice2 log, and allele-alignment diagnostics saved under `/outputs/prsice2_scores/chr{CHR}/{gene}_{cell}/`.
+
+- Launchers:
+  - Deploy applet:
+
+    ```bash
+./scripts/job-07/deploy.sh
+    ```
+  - Smoke test (chr19 triad):
+
+    ```bash
+./scripts/job-07/run_single_job.sh --chromosome 19 --gene APOE --cell Ast --test --yes
+    ```
+  - Batch submission:
+
+    ```bash
+./scripts/job-07/run_all_jobs.sh --chromosome all --yes [--test]
+    ```
+- Environment: input/output folders default to `JOB07_*` / `DX_DEST_*` values set in `.env`.
+
+Steps:
+
+1. Read the manifest row to resolve chromosome, gene × cell label, harmonized weight path, and PLINK shard location; stage inputs in scratch and log container/image metadata.
+2. Validate harmonized weights against expected MD5, check PLINK trio integrity, and ensure allele sets overlap before invoking PRSice2.
+3. Execute the PRSice2 binary (`PRSice_linux`) with parameters mapped from manifest/environment: point to harmonized weights via `--base`, PLINK shard via `--target`, supply phenotype/covariate stubs from manifest, and configure clumping settings (e.g., `--clump-kb`, `--clump-r2`).
+4. Capture PRSice2’s intermediate QC (clumping summary, SNP inclusion list) and ensure allele matching warnings are appended to the run log.
+5. Write outputs into `/outputs/prsice2_scores/chr{CHR}/{gene}_{cell}/`: store `{gene}_{cell}.all_score`, `{gene}_{cell}_summary.tsv`, `{gene}_{cell}.log`, `{gene}_{cell}_allele_check.tsv`, and emit checksums for each artifact.
+6. Upload or link artifacts to the DNAnexus destination pulled from `JOB07_*` / `DX_DEST_*`, falling back to manifest defaults when overrides are absent.
+
+Questions:
+
+- Should clumping parameters (`--clump-kb`, `--clump-r2`, `--clump-p`) be configurable per gene/cell instead of global defaults?
+- Do we want to expose score thresholds (e.g., top-N P-value bins) or keep the PRSice2 defaults?
+- Should we persist the SNP inclusion list for downstream auditing, or is the default log sufficient?
+- Is the MD5/validation step adequate?
+
+## 8. LDpred2 Scoring (Job 08)
+
+- Inputs: harmonized weight file from Job 06, matching PLINK shard(s) from Job 05, optional LD reference panels (external or cached), and manifest metadata.
+- Method: Runs the LDpred2 pipeline (auto or supplied grid) via an R/bigsnpr script that converts PLINK data into bigSNP format, fits LDpred2 models, and scores participants.
+- Outputs: per-participant score table, LDpred2 diagnostics JSON, and run log stored under `/outputs/ldpred2_scores/chr{CHR}/{gene}_{cell}/`.
+- Launchers:
+  - Deploy applet:
+
+    ```bash
+./scripts/job-08/deploy.sh
+    ```
+  - Smoke test (chr19 triad):
+
+    ```bash
+./scripts/job-08/run_single_job.sh --chromosome 19 --gene APOE --cell Ast --test --yes
+    ```
+  - Batch submission:
+
+    ```bash
+./scripts/job-08/run_all_jobs.sh --yes [--ld-reference <path>] [--grid auto]
+    ```
+- Environment: defaults for genotypes, weights, and output use `JOB08_*` / `DX_DEST_*` variables sourced from `.env`.
+
+Steps:
+
+1. Read the manifest entry to gather chromosome, gene × cell identifier, harmonized weight path, PLINK shard(s), and LD reference pointers; stage all assets in scratch and record the run configuration.
+2. Validate MD5 checksums for harmonized weights, confirm PLINK `.bed/.bim/.fam` integrity, and download or mount the LD reference (if specified), logging version/build.
+3. Convert the PLINK shard into bigSNP format using `bigsnpr::snp_readBed2`, caching the `.bk`/`.rds` files for reuse when possible.
+4. Execute the LDpred2 R script, selecting auto or grid mode based on launcher flags (`--grid auto` vs explicit list); supply LD blocks, burn-in/iter counts, and SNP inclusion filters derived from manifest/environment.
+5. Generate participant score matrix (`{gene}_{cell}_ldpred2_scores.tsv`) and attach metadata (model type, effective sample size, SNP counts) to a diagnostics JSON and log file.
+6. Write artifacts into `/outputs/ldpred2_scores/chr{CHR}/{gene}_{cell}/`, emit checksums, and include pointers to any reused LD references for provenance.
+7. Sync results to the DNAnexus destination resolved from `JOB08_*` / `DX_DEST_*`, respecting `--test` overrides that redirect to scratch paths.
+
+Questions:
+
+- Is the current handling of multi-chromosome windows sufficient, or should we support chromosome-agnostic scoring?
+- Should diagnostics include additional metrics (e.g., posterior variance summaries, chain convergence plots)?
+- Do we need to expose alternate LD reference sets (e.g., ancestry-specific) via launcher flags beyond the current single path?
+
+## 9. Lassosum Scoring (Job 09)
+
+- Inputs: harmonized weight file from Job 06, PLINK shard(s) from Job 05, optional LD reference assets, and lambda/`s` grids supplied via manifest or launcher flags.
+- Method: Executes lassosum2 (bigsnpr) across the lambda × s grid, selects optimal hyperparameters, and computes per-individual scores.
+- Outputs: score table, diagnostics JSON (best lambda/s, fit metrics), and optional coefficient RDS saved under `/outputs/lassosum_scores/chr{CHR}/{gene}_{cell}/`.
+- Launchers:
+  - Deploy applet:
+
+    ```bash
+./scripts/job-09/deploy.sh
+    ```
+  - Smoke test (chr19 triad):
+
+    ```bash
+./scripts/job-09/run_single_job.sh --chromosome 19 --gene APOE --cell Ast --test --yes
+    ```
+  - Batch submission:
+
+    ```bash
+./scripts/job-09/run_all_jobs.sh --yes [--lambda-grid 0.001,0.01,0.1] [--s-grid 0.2,0.5,0.8,1]
+    ```
+- Environment: paths/grid defaults can be set via `JOB09_*` / `DX_DEST_*` variables in `.env`.
+
+Steps:
+
+1. Read manifest metadata to locate harmonized weights, PLINK shard(s), lambda/s grids, and LD reference settings; stage files in scratch and capture run context (container version, grid definition).
+2. Verify weight and PLINK checksums, normalize SNP IDs, and load LD reference (if specified) to ensure compatibility with the target chromosome.
+3. Convert PLINK data into bigSNP format and construct the lassosum2 design objects (correlation matrices, standard deviations).
+4. Run lassosum2 across the lambda × s grid, capturing fit metrics (validation R² / pseudo-likelihood) and identifying the best-performing hyperparameter combination.
+5. Compute participant scores for the selected lambda/s pair and optionally store the full coefficient vector (`{gene}_{cell}_lassosum_betas.rds`) when requested.
+6. Write outputs to `/outputs/lassosum_scores/chr{CHR}/{gene}_{cell}/`, including `{gene}_{cell}_lassosum_scores.tsv`, `{gene}_{cell}_diagnostics.json`, `{gene}_{cell}.log`, and checksums.
+7. Upload artifacts to destinations governed by `JOB09_*` / `DX_DEST_*`, honoring `--test` redirects and logging any grid overrides.
+
+Questions:
+
+- Do we need cross-validation splits within lassosum2, or is the pseudo-likelihood ranking sufficient?
+- Is caching of bigSNP conversions and correlation matrices adequate, or should we precompute them centrally?
+
+## 10. PRS-CS Scoring (Job 10)
+
+- Inputs: harmonized weight file from Job 06, PLINK shard(s) from Job 05, required LD reference panel (e.g., 1000G, UKB ancestry-specific), and phi grid or auto configuration.
+- Method: Runs PRS-CS (auto or grid) to update effect sizes and then applies the reweighted scores to participants using PLINK.
+- Outputs: per-participant score file, posterior beta file, diagnostics JSON, and logs under `/outputs/prscs_scores/chr{CHR}/{gene}_{cell}/`.
+- Launchers:
+  - Deploy applet:
+
+    ```bash
+./scripts/job-10/deploy.sh
+    ```
+  - Smoke test (chr19 triad):
+
+    ```bash
+./scripts/job-10/run_single_job.sh --chromosome 19 --gene APOE --cell Ast --use-auto true --test --yes
+    ```
+  - Batch submission:
+
+    ```bash
+./scripts/job-10/run_all_jobs.sh --use-auto true --yes [--phi-grid 1e-6,1e-4,1e-2]
+    ```
+- Environment: PRS-CS inputs/outputs honor `JOB10_*` / `DX_DESTPRSCS*` settings from `.env`.
+
+Steps:
+
+1. Read the manifest row to obtain harmonized weight path, PLINK shard(s), LD reference ID, and phi/auto settings; stage assets in scratch and capture run metadata (reference build, phi grid).
+2. Validate inputs: check weight MD5, ensure PLINK shard consistency, download LD reference blocks, and normalize SNP IDs across all sources.
+3. Prepare PRS-CS input files by converting harmonized weights into z-scores and formatting the required text files (`.txt` weight input, `.bim` reference alignment).
+4. Invoke the PRS-CS Python script (`PRScs.py`) with auto or explicit phi grid, supplying LD reference path, sample size/heritability parameters, and controlling threading resource limits.
+5. Convert PRS-CS posterior effect sizes into a PLINK-compatible scoring file (`{gene}_{cell}_prscs_weights.txt`) and apply `plink2 --score` to generate per-individual scores.
+6. Store outputs in `/outputs/prscs_scores/chr{CHR}/{gene}_{cell}/`, including `{gene}_{cell}_scores.tsv`, `{gene}_{cell}_posterior_betas.txt`, `{gene}_{cell}_diagnostics.json`, `{gene}_{cell}.log`, and checksums for each artifact.
+7. Upload artifacts to DNAnexus destinations dictated by `JOB10_*` / `DX_DESTPRSCS*`, handling `--use-auto` and `--phi-grid` overrides as part of the run log.
+
+Questions:
+
+- Should we support multiple LD reference panels per run (e.g., ancestry-specific selection) or keep a single default?
+- Do we need finer control over phi grids (per gene/cell) beyond the global launcher flag?
+- Should PRS-CS runs emit additional diagnostics (e.g., convergence traces, posterior heritability estimates)?
+- Is the current z-score preparation sufficient, or should we incorporate shrinkage/INFO filters before PRS-CS?
+- Do we want to cache posterior betas for reuse across scoring jobs, or recompute each time?
+
+## Status & Next Steps
+
+- Steps 4–6 are complete and stable.
+- Jobs 7–9 (PRSice2, LDpred2, Lassosum) are done, but I have not run them yet out of caution; Job 10 (PRS-CS) is close to done, it is being a real PITA.
+- Upcoming work:
+  1. I am not going to go crazy with this, but there are some performance/batching/compute things I will try to do for our big runs to save time and money. (e.g., docker container on DNA nexus, batching by chromosome with parallelism)
+  2. Job 11 – Build validation suite -- pull out results from 7-10 and ensure everything looks right.
+  3. Job 12 – Cross-method QC/reporting/aggregation (score correlations, overlap diagnostics, Framework publishing) -- how do we plan to dothis
+  4. Job 13 – Downstream association analysis (survival model, covariates) -- the fun part
+
+What am I missing?
+
+## Outputs & Storage
+
+- Genotype arteficts: `/outputs/extracted_genotypes/` (Job 04), `/outputs/formatted_genotypes/` (Job 05).
+- Weight files: `/outputs/harmonized_weights/` (Job 06).
+- Scoring results: `/outputs/{prsice2,ldpred2,lassosum,prscs}_scores/`.
+- Submission logs: `scripts/logs/`.
+- Notebook outputs: save with `result_save()` into `results/public/` or `results/private/`.
+
+## Documentation Layout
+
+- Disposable notes: `docs/disposable/job0X/`.
+- Canonical job docs: `jobs/NN_job_name/docs/`.
+- Notebooks: `notebooks/NN_job_name/` (this overview sits in `00_overview/`).
+- High-level narrative: `docs/project-summary.md` (and planned consolidated guide).

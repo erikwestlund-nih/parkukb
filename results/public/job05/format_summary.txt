@@ -1,0 +1,39 @@
+# Job 05: Format Genotypes - Smoke Test Summary
+
+Date: 2025-10-30
+Test: APOE, AKT2, KEAP1 on chr19
+
+Combinations:        1
+
+## Sample Output
+
+Gene: APOE
+Cell_Type: Ast
+Chromosome: 19
+
+QC Thresholds Applied:
+  MAF > 0.01
+  HWE p-value > 1e-06
+  Missingness < 0.05
+
+Variant Counts:
+  Initial variants (before QC): 7705
+  Post-QC variants: 616
+  Total removed: 7089
+
+Variants Removed by Filter:
+  MAF filter: 0
+  HWE filter: 446
+  Missingness filter: 125
+
+Sample Information:
+  Samples: 487409
+
+Output Files:
+  BED: APOE_Ast.bed
+  BIM: APOE_Ast.bim
+  FAM: APOE_Ast.fam
+
+Processing Timestamp: 2025-10-29T16:43:30Z
+
+MAF Distribution:
